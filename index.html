@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сумын дэлгүүр</title>
+<meta name="description" content="Онлайн дэлгүүр">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#17191f;--muted:#707784;--line:#e4e7ec;--accent:#16a36a;--accent2:#0d8051;--shadow:0 8px 28px #10182812}
+[data-theme=dark]{--bg:#101216;--card:#191d23;--text:#f4f6f8;--muted:#a3aab5;--line:#2a3039;--accent:#35c98a;--accent2:#1aa66b;--shadow:0 8px 28px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:650}
+button.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}button.danger{background:#c83c4b}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:14px 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:850;letter-spacing:-.5px}.brand span{color:var(--accent)}
+.actions{display:flex;gap:8px;align-items:center}.hero{padding:30px 0 18px}.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px;letter-spacing:-1px}.muted{color:var(--muted)}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.field{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.search{flex:1;min-width:180px}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px}.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.photo{height:150px;background:linear-gradient(135deg,#d8f2e5,#e9edf3);display:grid;place-items:center;color:#27845d;font-size:38px}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:13px}.pbody h3{margin:0 0 6px;font-size:16px}.price{font-size:18px;font-weight:800;margin:9px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.small{font-size:13px}.empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{padding:35px 0;color:var(--muted);text-align:center}
+.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.sheet{background:var(--card);color:var(--text);width:min(100%,620px);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}.sheet h2{margin:0 0 15px}.close{float:right}.formgrid{display:grid;gap:10px}.formgrid label{display:grid;gap:5px;color:var(--muted);font-size:13px}.formgrid input,.formgrid textarea,.formgrid select{width:100%}.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.admin{margin:20px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}.hidden{display:none!important}.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:130px}}
+@media(max-width:390px){.wrap{padding:12px}.grid{gap:9px}.pbody{padding:10px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">Сумын<span>Дэлгүүр</span></div><div class="actions"><button class="secondary" id="themeBtn" aria-label="Загвар солих">☾</button><button id="cartBtn">🛒 Сагс <b id="cartCount">0</b></button></div></div></header>
+<main class="wrap">
+<section class="hero"><p class="muted" style="margin:0 0 7px">Тавтай морил</p><h1>Хэрэгтэй бүхнээ<br>нэг дороос.</h1><div class="muted">Бараагаа сонгоод захиалгаа хялбар өгөөрэй.</div></section>
+<div class="tools"><input class="field search" id="search" placeholder="Бараа хайх..."><button class="secondary" id="adminBtn">Админ</button></div>
+<nav class="categories" id="categories"><button class="chip active" data-cat="Бүгд">Бүгд</button></nav>
+<section class="grid" id="products"><div class="empty">Бараа ачаалж байна...</div></section>
+<section class="admin hidden" id="adminPanel">
+ <div class="row"><h2 style="margin:0">Админ самбар</h2><button class="secondary" id="logoutBtn">Гарах</button></div>
+ <div id="loginBox" class="formgrid" style="margin-top:12px"><label>Админ имэйл<input class="field" id="email" type="email"></label><label>Нууц үг<input class="field" id="password" type="password"></label><button id="loginBtn">Нэвтрэх</button><p class="muted small">Эхлээд Supabase Authentication хэсэгт админ хэрэглэгч үүсгэнэ.</p></div>
+ <div id="adminContent" class="hidden">
+  <div class="adminbar"><button id="newProductBtn">＋ Бараа нэмэх</button><button class="secondary" id="refreshBtn">Шинэчлэх</button></div>
+  <div class="row"><b>Нийт захиалга</b><b id="orderCount">0</b></div><div id="ordersList" class="small muted"></div>
+  <h3>Барааны жагсаалт</h3><div id="adminProducts"></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Захиалга өгөхөд баярлалаа ❤️</div></footer>
+
+<div class="overlay" id="cartModal"><div class="sheet"><button class="secondary close" data-close="cartModal">✕</button><h2>Таны сагс</h2><div id="cartItems"></div><div class="row" style="padding:14px 0"><b>Нийт дүн</b><b id="cartTotal">0₮</b></div><div class="formgrid"><label>Таны нэр<input class="field" id="buyerName" placeholder="Нэр"></label><label>Утасны дугаар<input class="field" id="buyerPhone" placeholder="Утас"></label><label>Хүлээн авах хэлбэр<select class="field" id="delivery"><option value="Хүргэлт">Хүргэлт</option><option value="Дэлгүүрээс авах">Дэлгүүрээс авах</option></select></label><label>Хаяг / нэмэлт мэдээлэл<textarea class="field" id="buyerNote" rows="2" placeholder="Хаяг, тайлбар"></textarea></label><button id="orderBtn">Захиалга илгээх</button><p class="muted small" id="orderStatus">Захиалга Supabase-д бүртгэгдэж, Messenger нээгдэнэ.</p></div></div></div>
+<div class="overlay" id="productModal"><div class="sheet"><button class="secondary close" data-close="productModal">✕</button><h2 id="productFormTitle">Бараа нэмэх</h2><div class="formgrid"><label>Барааны нэр<input class="field" id="fName"></label><label>Үнэ (₮)<input class="field" id="fPrice" type="number" min="0"></label><label>Ангилал<input class="field" id="fCategory" placeholder="Жишээ: Хүнс"></label><label>Зургийн холбоос<input class="field" id="fImage" placeholder="https://..."></label><label>Тайлбар<textarea class="field" id="fDesc" rows="2"></textarea></label><label>Үлдэгдэл<input class="field" id="fStock" type="number" min="0" value="0"></label><button id="saveProductBtn">Хадгалах</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://idgbgvknuyywueiuzqiw.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_cMWfSFzkFOPXYqSkHhKGvQ_-v7P_oi3";
+const MESSENGER_PAGE_URL="PASTE_YOUR_FACEBOOK_PAGE_MESSENGER_URL_HERE";
+const configured=!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_");
+const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let products=[],cart={},activeCat="Бүгд",editingId=null;
+const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString("mn-MN")+"₮";
+function notice(t){alert(t)}
+function modal(id,show=true){$(id).classList.toggle("show",show)}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
+document.querySelectorAll(".overlay").forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove("show")});
+$("themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("shop-theme",t);$("themeBtn").textContent=t==="dark"?"☀":"☾"};
+let savedTheme=localStorage.getItem("shop-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+function drawCats(){let cats=["Бүгд",...new Set(products.map(p=>p.category).filter(Boolean))];$("categories").innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;drawCats();drawProducts()})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawProducts(){let q=$("search").value.toLowerCase();let list=products.filter(p=>(activeCat==="Бүгд"||p.category===activeCat)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));$("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove()">`:"🛍️"}</div><div class="pbody"><div class="muted small">${esc(p.category||"Бусад")}</div><h3>${esc(p.name)}</h3><div class="muted small">${esc(p.description||"")}</div><div class="price">${money(p.price)}</div><div class="row"><span class="muted small">Үлдэгдэл: ${Number(p.stock||0)}</span><button onclick="addCart('${p.id}')" ${Number(p.stock||0)<=0?"disabled":""}>Сагсанд</button></div></div></article>`).join(""):'<div class="empty">Одоогоор бараа алга байна.</div>'}
+async function loadProducts(){if(!db){$("products").innerHTML='<div class="empty">Supabase холболтын мэдээллийг тохируулсны дараа бараанууд энд гарна.</div>';return}let {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});if(error){$("products").innerHTML='<div class="empty">Өгөгдөл уншиж чадсангүй. SQL тохиргоог шалгана уу.</div>';return}products=data||[];drawCats();drawProducts()}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);let rows=Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id===id);return p?`<div class="cartline"><span>${esc(p.name)} × ${n}</span><b>${money(p.price*n)}</b></div>`:""}).join("");$("cartItems").innerHTML=rows||'<p class="muted">Сагс хоосон байна.</p>';let total=Object.entries(cart).reduce((s,[id,n])=>s+(products.find(p=>p.id===id)?.price||0)*n,0);$("cartTotal").textContent=money(total)}
+$("cartBtn").onclick=()=>{updateCart();modal("cartModal")};$("search").oninput=drawProducts;
+$("orderBtn").onclick=async()=>{let items=Object.entries(cart).map(([id,qty])=>{let p=products.find(x=>x.id===id);return p?{product_id:id,name:p.name,qty,price:p.price}:null}).filter(Boolean);if(!items.length)return notice("Сагс хоосон байна.");let name=$("buyerName").value.trim(),phone=$("buyerPhone").value.trim();if(!name||!phone)return notice("Нэр, утасны дугаараа оруулна уу.");let total=items.reduce((s,x)=>s+x.qty*x.price,0);let payload={customer_name:name,phone,delivery_method:$("delivery").value,note:$("buyerNote").value,items,total,status:"Шинэ"};
+if(!db)return notice("Эхлээд Supabase холболтоо тохируулна уу.");
+let {error}=await db.from("orders").insert(payload);if(error)return notice("Захиалга бүртгэхэд алдаа гарлаа: "+error.message);
+let msg=`Сайн байна уу. Захиалга:%0A${items.map(x=>`${encodeURIComponent(x.name)} x ${x.qty} — ${money(x.price*x.qty)}`).join("%0A")}%0AНийт: ${encodeURIComponent(money(total))}%0AНэр: ${encodeURIComponent(name)}%0AУтас: ${encodeURIComponent(phone)}%0AХүлээн авах: ${encodeURIComponent(payload.delivery_method)}%0AТайлбар: ${encodeURIComponent(payload.note)}`;
+cart={};updateCart();modal("cartModal",false);if(!MESSENGER_PAGE_URL.includes("PASTE_"))window.open(MESSENGER_PAGE_URL+"?text="+msg,"_blank");else notice("Захиалга бүртгэгдлээ. Messenger холбоосоо тохируулна уу.");};
+$("adminBtn").onclick=()=>{modal("adminPanel");$("adminPanel").classList.toggle("hidden");if(db)checkSession()};
+async function checkSession(){let {data}=await db.auth.getSession();$("loginBox").classList.toggle("hidden",!!data.session);$("adminContent").classList.toggle("hidden",!data.session);if(data.session)loadAdmin()}
+$("loginBtn").onclick=async()=>{let {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)notice(error.message);else checkSession()};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();checkSession()};
+$("refreshBtn").onclick=loadAdmin;
+$("newProductBtn").onclick=()=>{editingId=null;$("productFormTitle").textContent="Бараа нэмэх";["fName","fPrice","fCategory","fImage","fDesc"].forEach(x=>$(x).value="");$("fStock").value=0;modal("productModal")};
+async function loadAdmin(){if(!db)return;let [{data:ps},{data:os}]=await Promise.all([db.from("products").select("*").order("created_at",{ascending:false}),db.from("orders").select("*").order("created_at",{ascending:false}).limit(30)]);$("adminProducts").innerHTML=(ps||[]).map(p=>`<div class="cartline"><span>${esc(p.name)} · ${money(p.price)} · үлдэгдэл ${p.stock}</span><span><button class="secondary" onclick="editProduct('${p.id}')">Засах</button> <button class="danger" onclick="deleteProduct('${p.id}')">Устгах</button></span></div>`).join("")||"Бараа алга";$("orderCount").textContent=(os||[]).length;$("ordersList").innerHTML=(os||[]).map(o=>`<div class="cartline"><span><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.delivery_method)} · ${money(o.total)} · ${esc(o.status)}</span><span class="small">${new Date(o.created_at).toLocaleDateString("mn-MN")}</span></div>`).join("")||"Захиалга алга";products=(ps||[]).filter(p=>p.is_active);drawCats();drawProducts()}
+window.editProduct=id=>{let p=products.find(x=>x.id===id);if(!p)return;editingId=id;$("productFormTitle").textContent="Бараа засах";$("fName").value=p.name;$("fPrice").value=p.price;$("fCategory").value=p.category||"";$("fImage").value=p.image_url||"";$("fDesc").value=p.description||"";$("fStock").value=p.stock||0;modal("productModal")};
+window.deleteProduct=async id=>{if(!confirm("Энэ барааг устгах уу?"))return;let {error}=await db.from("products").update({is_active:false}).eq("id",id);if(error)notice(error.message);else loadAdmin()};
+$("saveProductBtn").onclick=async()=>{let v={name:$("fName").value.trim(),price:Number($("fPrice").value),category:$("fCategory").value.trim(),image_url:$("fImage").value.trim()||null,description:$("fDesc").value.trim(),stock:Number($("fStock").value),is_active:true};if(!v.name||v.price<0)return notice("Барааны нэр, үнийг зөв оруулна уу.");let res=editingId?await db.from("products").update(v).eq("id",editingId):await db.from("products").insert(v);if(res.error)return notice(res.error.message);modal("productModal",false);await loadAdmin()};
+loadProducts();
+</script>
+</body></html>
