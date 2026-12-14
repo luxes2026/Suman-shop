@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="mn"><head><meta charset="utf-8"><title>LUXE — Онлайн дэлгүүр</title>
+<html lang="mn"><head><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#14231b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUXE">
+<link rel="apple-touch-icon" href="./icon.svg"><meta charset="utf-8"><title>LUXE — Онлайн дэлгүүр</title>
 <meta name="description" content="LUXE — Монгол онлайн дэлгүүр: хувцас, гутал, үнэртэн, электрон бараа.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -176,4 +182,11 @@ async update(d){const r=await sb.from(n).update(TB[n].from(d)).eq('id',id);if(r.
 async delete(){const r=await sb.from(n).delete().eq('id',id);if(r.error)throw r.error;await loadAll()}})})};
 (async()=>{try{if(SUPABASE_KEY.startsWith('PASTE'))throw 0;const {data:{session}}=await sb.auth.getSession();if(session){const r=await sb.rpc('is_admin');S.admin=r.data===true}await loadAll()}catch(e){S.state='nodb';render()}
 setInterval(()=>{if(S.admin)loadAll().catch(()=>{})},60000)})();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(err => console.warn("PWA error:", err));
+  });
+}
 </script></body></html>
