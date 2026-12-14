@@ -1,0 +1,17 @@
+
+{
+  "name": "LUXE — Онлайн дэлгүүр",
+  "short_name": "LUXE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#14231b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
