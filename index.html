@@ -1,601 +1,116 @@
-<!doctype html>
-<html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сумын дэлгүүр</title>
-<meta name="description" content="Сумын онлайн дэлгүүр">
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><title>LUXE — Онлайн дэлгүүр</title>
+<meta name="description" content="LUXE — Монгол онлайн дэлгүүр: хувцас, гутал, үнэртэн, электрон бараа.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#17191f;--muted:#707784;--line:#e4e7ec;--accent:#16a36a;--accent2:#0d8051;--shadow:0 8px 28px #10182812}
-[data-theme=dark]{--bg:#101216;--card:#191d23;--text:#f4f6f8;--muted:#a3aab5;--line:#2a3039;--accent:#35c98a;--accent2:#1aa66b;--shadow:0 8px 28px #0005}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:650}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
-button.danger{background:#c83c4b}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.wrap{max-width:1100px;margin:auto;padding:14px 18px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:21px;font-weight:850;letter-spacing:-.5px}
-.brand span{color:var(--accent)}
-.actions{display:flex;gap:8px;align-items:center}
-.hero{padding:30px 0 18px}
-.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px;letter-spacing:-1px}
-.muted{color:var(--muted)}
-.tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-.field{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
-.search{flex:1;min-width:180px}
-.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}
-.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px}
-.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}
-.photo{height:150px;background:linear-gradient(135deg,#d8f2e5,#e9edf3);display:grid;place-items:center;color:#27845d;font-size:38px}
-.photo img{width:100%;height:100%;object-fit:cover}
-.pbody{padding:13px}
-.pbody h3{margin:0 0 6px;font-size:16px}
-.price{font-size:18px;font-weight:800;margin:9px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.small{font-size:13px}
-.empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
-footer{padding:35px 0;color:var(--muted);text-align:center}
-.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:flex-end;justify-content:center}
-.overlay.show{display:flex}
-.sheet{background:var(--card);color:var(--text);width:min(100%,620px);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
-.sheet h2{margin:0 0 15px}
-.close{float:right}
-.formgrid{display:grid;gap:10px}
-.formgrid label{display:grid;gap:5px;color:var(--muted);font-size:13px}
-.formgrid input,.formgrid textarea,.formgrid select{width:100%}
-.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.admin{margin:20px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.hidden{display:none!important}
-.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:130px}}
-@media(max-width:390px){.wrap{padding:12px}.grid{gap:9px}.pbody{padding:10px}.brand{font-size:18px}}
-</style>
-</head>
-<body>
-
-<header>
-<div class="wrap top">
-<div class="brand">Сумын<span>Дэлгүүр</span></div>
-<div class="actions">
-<button class="secondary" id="themeBtn" aria-label="Загвар солих">☾</button>
-<button id="cartBtn">🛒 Сагс <b id="cartCount">0</b></button>
-</div>
-</div>
-</header>
-
-<main class="wrap">
-<section class="hero">
-<p class="muted" style="margin:0 0 7px">Тавтай морил</p>
-<h1>Хэрэгтэй бүхнээ<br>нэг дороос.</h1>
-<div class="muted">Бараагаа сонгоод захиалгаа хялбар өгөөрэй.</div>
-</section>
-
-<div class="tools">
-<input class="field search" id="search" placeholder="Бараа хайх...">
-<button class="secondary" id="adminBtn">Админ</button>
-</div>
-
-<nav class="categories" id="categories">
-<button class="chip active" data-cat="Бүгд">Бүгд</button>
-</nav>
-
-<section class="grid" id="products">
-<div class="empty">Бараа ачаалж байна...</div>
-</section>
-
-<section class="admin hidden" id="adminPanel">
-<div class="row">
-<h2 style="margin:0">Админ самбар</h2>
-<button class="secondary" id="logoutBtn">Гарах</button>
-</div>
-
-<div id="loginBox" class="formgrid" style="margin-top:12px">
-<label>Админ имэйл
-<input class="field" id="email" type="email">
-</label>
-<label>Нууц үг
-<input class="field" id="password" type="password">
-</label>
-<button id="loginBtn">Нэвтрэх</button>
-<p class="muted small">Эхлээд Supabase Authentication хэсэгт админ хэрэглэгч үүсгэнэ.</p>
-</div>
-
-<div id="adminContent" class="hidden">
-<div class="adminbar">
-<button id="newProductBtn">＋ Бараа нэмэх</button>
-<button class="secondary" id="refreshBtn">Шинэчлэх</button>
-</div>
-<div class="row"><b>Сүүлийн захиалгууд (50 хүртэл)</b><b id="orderCount">0</b></div>
-<div id="ordersList" class="small muted"></div>
-<h3>Барааны жагсаалт</h3>
-<div id="adminProducts"></div>
-</div>
-</section>
-</main>
-
-<footer><div class="wrap">Захиалга өгөхөд баярлалаа ❤️</div></footer>
-
-<div class="overlay" id="cartModal">
-<div class="sheet">
-<button class="secondary close" data-close="cartModal">✕</button>
-<h2>Таны сагс</h2>
-<div id="cartItems"></div>
-<div class="row" style="padding:14px 0">
-<b>Нийт дүн</b><b id="cartTotal">0₮</b>
-</div>
-<div class="formgrid">
-<label>Таны нэр<input class="field" id="buyerName" placeholder="Нэр"></label>
-<label>Утасны дугаар<input class="field" id="buyerPhone" placeholder="Утас" type="tel"></label>
-<label>Хүлээн авах хэлбэр
-<select class="field" id="delivery">
-<option value="Хүргэлт">Хүргэлт</option>
-<option value="Дэлгүүрээс авах">Дэлгүүрээс авах</option>
-</select>
-</label>
-<label>Хаяг / нэмэлт мэдээлэл
-<textarea class="field" id="buyerNote" rows="2" placeholder="Хаяг, тайлбар"></textarea>
-</label>
-<button id="orderBtn">Захиалга илгээх</button>
-<p class="muted small" id="orderStatus">Захиалга Supabase-д бүртгэгдэж, Messenger нээгдэнэ.</p>
-</div>
-</div>
-</div>
-
-<div class="overlay" id="productModal">
-<div class="sheet">
-<button class="secondary close" data-close="productModal">✕</button>
-<h2 id="productFormTitle">Бараа нэмэх</h2>
-<div class="formgrid">
-<label>Барааны нэр<input class="field" id="fName"></label>
-<label>Үнэ (₮)<input class="field" id="fPrice" type="number" min="0"></label>
-<label>Ангилал<input class="field" id="fCategory" placeholder="Жишээ: Хүнс"></label>
-<label>Зургийн холбоос<input class="field" id="fImage" placeholder="https://..."></label>
-<label>Тайлбар<textarea class="field" id="fDesc" rows="2"></textarea></label>
-<label>Үлдэгдэл<input class="field" id="fStock" type="number" min="0" value="0"></label>
-<button id="saveProductBtn">Хадгалах</button>
-</div>
-</div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+:root{--bg:#faf7f0;--fg:#1c1f1b;--card:#f1ede2;--line:#e0d9c6;--gold:#a8812c;--gr:#2f5d46;--ink:#14231b;--onink:#f3e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0d;--fg:#f3efe6;--card:#151b18;--line:#26312b;--gold:#d4af5a;--gr:#5fa37f;--ink:#070b09;--onink:#f3e9cf}}
+:root[data-theme="dark"]{--bg:#0b0f0d;--fg:#f3efe6;--card:#151b18;--line:#26312b;--gold:#d4af5a;--gr:#5fa37f;--ink:#070b09;--onink:#f3e9cf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:var(--onink);display:flex;gap:8px;align-items:center;padding:10px 12px}
+.logo{font:700 20px Georgia,serif;letter-spacing:3px;color:var(--gold);cursor:pointer}
+header input{flex:1;min-width:0;padding:9px 12px;border-radius:20px;border:1px solid #444;background:#1c1c1c;color:#fff;font-size:15px}
+.ib{background:none;border:0;color:var(--onink);font-size:20px;position:relative;cursor:pointer;padding:4px 6px}
+.ib i{position:absolute;top:-2px;right:-2px;background:var(--gold);color:#000;border-radius:9px;font:700 11px/16px sans-serif;min-width:16px;text-align:center;font-style:normal}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 60px;animation:f .35s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:18px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--gold);border-color:var(--gold)}
+.hero{border:1px solid var(--gr);background:linear-gradient(135deg,#050806,#1d3a2c);color:#f3e9cf;border-radius:16px;padding:34px 22px;margin:6px 0 16px}
+.hero h1{font:700 28px Georgia,serif;margin:0 0 8px}.hero p{margin:0 0 16px;opacity:.85}
+.btn{background:var(--ink);color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14px;transition:.2s}
+.btn:hover{background:var(--gold);color:#000}.btn.sm{padding:7px 10px;width:100%;font-size:13px}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.alt{background:none;color:var(--fg);border-color:var(--line)}.btn.red{border-color:#b33;color:#b33;background:none}
+h2{font:600 20px Georgia,serif;margin:22px 0 10px}h2 a{font:13px sans-serif;color:var(--gold);cursor:pointer;float:right}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.im{position:relative;aspect-ratio:1;cursor:pointer;background:#222}.im img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:8px;top:8px;background:var(--gold);color:#000;padding:1px 7px;border-radius:6px;font-size:12px}
+.heart{position:absolute;right:6px;top:6px;border:0;background:rgba(0,0,0,.45);color:#ddd;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}.heart.on{color:#e0405a}
+.bd{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.nm{font-weight:600;font-size:14px}.pr{font-weight:700;color:var(--gold)}.pr s{color:#888;font-weight:400;font-size:12px}.st{color:var(--gold);font-size:12px}.bd .btn{margin-top:auto}
+.promo{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:18px}.promo div{border:1px solid var(--gold);border-radius:12px;padding:18px 12px;cursor:pointer;background:var(--card)}.promo b{font:600 17px Georgia,serif;display:block}
+.pg{display:grid;gap:18px}@media(min-width:760px){.pg{grid-template-columns:1fr 1fr}}
+.pg .main-im{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#222}.pg .main-im img{width:100%;height:100%;object-fit:cover}
+.th{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.th img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--gold)}
+.opt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.opt button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer}.opt button.on{border-color:var(--gold);background:var(--ink);color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row img{width:64px;height:64px;object-fit:cover;border-radius:8px}.row .g{flex:1;min-width:0}
+.q{display:flex;align-items:center;gap:8px}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+label{display:block;font-size:13px;margin:10px 0 3px;opacity:.8}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;white-space:nowrap}.tabs .on{background:var(--ink);color:var(--gold);border-color:var(--gold)}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:20px;color:var(--gold)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
+#modal:not(:empty){position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+.mb{background:var(--bg);border:1px solid var(--gold);border-radius:14px;padding:16px;width:100%;max-width:520px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center}
+#toast div{background:var(--ink);color:var(--onink);border:1px solid var(--gold);padding:10px 16px;border-radius:10px;animation:f .3s}#toast .er{border-color:#d44;color:#f99}
+.muted{opacity:.65}.ok{font-size:40px;color:var(--gold)}.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs span{position:relative}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:6px}.thumbs b{position:absolute;right:-4px;top:-4px;background:#c33;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-size:12px;cursor:pointer}
+.bdg{font-size:11px;padding:1px 8px;border-radius:8px;border:1px solid}.b-ok{color:#3c9a68;border-color:#3c9a68}.b-low{color:#d9902a;border-color:#d9902a}.b-out{color:#d44;border-color:#d44}a.btn{display:inline-block}
+</style></head><body>
+<header><span class="logo" data-a="go" data-id="home">LUXE</span><input id="q" type="search" placeholder="Бараа хайх..." aria-label="Хайлт"><button class="ib" data-a="go" data-id="fav" aria-label="Дуртай">♥<i id="hf" hidden></i></button><button class="ib" data-a="go" data-id="cart" aria-label="Сагс">🛒<i id="hc" hidden></i></button><button class="ib" id="tg" data-a="theme" aria-label="Өдөр / шөнийн горим"></button><button class="ib" id="adm" data-a="go" data-id="admin" hidden aria-label="Админ">⚙</button></header>
+<main id="app"></main><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SUPABASE_URL="https://idgbgvknuyywueiuzqiw.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_cMWfSFzkFOPXYqSkHhKGvQ_-v7P_oi3";
-
-// Facebook Page-ийн Messenger холбоосоо энд оруулна. Жишээ: https://m.me/YourPageName
-const MESSENGER_PAGE_URL="PASTE_YOUR_FACEBOOK_PAGE_MESSENGER_URL_HERE";
-
-const configured=!!SUPABASE_URL&&!!SUPABASE_ANON_KEY;
-const db=configured&&window.supabase
-?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
-:null;
-
-let products=[];
-let adminProductsCache=[];
-let cart={};
-let activeCat="Бүгд";
-let editingId=null;
-
-const $=id=>document.getElementById(id);
-const money=n=>Number(n||0).toLocaleString("mn-MN")+"₮";
-
-function notice(t){alert(t)}
-function modal(id,show=true){$(id).classList.toggle("show",show)}
-
-function esc(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-document.querySelectorAll("[data-close]").forEach(b=>{
-b.onclick=()=>modal(b.dataset.close,false);
-});
-
-document.querySelectorAll(".overlay").forEach(o=>{
-o.onclick=e=>{
-if(e.target===o)o.classList.remove("show");
-};
-});
-
-// Загвар солих
-function setTheme(t){
-document.documentElement.dataset.theme=t;
-localStorage.setItem("shop-theme",t);
-$("themeBtn").textContent=t==="dark"?"☀":"☾";
-}
-
-$("themeBtn").onclick=()=>{
-setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-};
-
-setTheme(localStorage.getItem("shop-theme")||"light");
-
-// Ангилал
-function drawCats(){
-let cats=["Бүгд",...new Set(products.map(p=>p.category).filter(Boolean))];
-$("categories").innerHTML=cats.map(c=>
-`<button class="chip ${c===activeCat?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`
-).join("");
-
-document.querySelectorAll("[data-cat]").forEach(b=>{
-b.onclick=()=>{
-activeCat=b.dataset.cat;
-drawCats();
-drawProducts();
-};
-});
-}
-
-// Бараа харуулах
-function drawProducts(){
-let q=$("search").value.toLowerCase().trim();
-
-let list=products.filter(p=>
-(activeCat==="Бүгд"||p.category===activeCat)&&
-(`${p.name} ${p.description||""}`).toLowerCase().includes(q)
-);
-
-$("products").innerHTML=list.length?list.map(p=>`
-<article class="product">
-<div class="photo">
-${p.image_url
-?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`
-:"🛍️"}
-</div>
-<div class="pbody">
-<div class="muted small">${esc(p.category||"Бусад")}</div>
-<h3>${esc(p.name)}</h3>
-<div class="muted small">${esc(p.description||"")}</div>
-<div class="price">${money(p.price)}</div>
-<div class="row">
-<span class="muted small">Үлдэгдэл: ${Number(p.stock||0)}</span>
-<button onclick="addCart('${esc(p.id)}')" ${Number(p.stock||0)<=0?"disabled":""}>Сагсанд</button>
-</div>
-</div>
-</article>
-`).join(""):'<div class="empty">Одоогоор бараа алга байна.</div>';
-}
-
-// Бараа татах
-async function loadProducts(){
-if(!db){
-$("products").innerHTML='<div class="empty">Supabase холболт амжилтгүй байна.</div>';
-return;
-}
-
-let {data,error}=await db.from("products")
-.select("*")
-.eq("is_active",true)
-.order("created_at",{ascending:false});
-
-if(error){
-console.error(error);
-$("products").innerHTML='<div class="empty">Өгөгдөл уншиж чадсангүй. Supabase SQL болон эрхийг шалгана уу.</div>';
-return;
-}
-
-products=data||[];
-drawCats();
-drawProducts();
-}
-
-// Сагс
-function addCart(id){
-let p=products.find(x=>String(x.id)===String(id));
-if(!p)return;
-
-let current=cart[id]||0;
-if(current>=Number(p.stock||0)){
-return notice("Уучлаарай, үлдэгдэл хүрэлцэхгүй байна.");
-}
-
-cart[id]=current+1;
-updateCart();
-}
-
-function updateCart(){
-$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
-
-let rows=Object.entries(cart).map(([id,n])=>{
-let p=products.find(x=>String(x.id)===String(id));
-return p?`
-<div class="cartline">
-<span>${esc(p.name)} × ${n}</span>
-<span>
-<b>${money(p.price*n)}</b>
-<button class="secondary" onclick="removeCart('${esc(id)}')" style="padding:5px 9px">−</button>
-</span>
-</div>`:"";
-}).join("");
-
-$("cartItems").innerHTML=rows||'<p class="muted">Сагс хоосон байна.</p>';
-
-let total=Object.entries(cart).reduce((s,[id,n])=>
-s+(Number(products.find(p=>String(p.id)===String(id))?.price)||0)*n,0);
-
-$("cartTotal").textContent=money(total);
-}
-
-window.removeCart=id=>{
-if(!cart[id])return;
-cart[id]--;
-if(cart[id]<=0)delete cart[id];
-updateCart();
-};
-
-$("cartBtn").onclick=()=>{
-updateCart();
-modal("cartModal");
-};
-
-$("search").oninput=drawProducts;
-
-// Захиалга илгээх
-$("orderBtn").onclick=async()=>{
-if(!db)return notice("Supabase холболтоо шалгана уу.");
-
-let items=Object.entries(cart).map(([id,qty])=>{
-let p=products.find(x=>String(x.id)===String(id));
-return p?{product_id:id,name:p.name,qty,price:Number(p.price)}:null;
-}).filter(Boolean);
-
-if(!items.length)return notice("Сагс хоосон байна.");
-
-let name=$("buyerName").value.trim();
-let phone=$("buyerPhone").value.trim();
-
-if(!name||!phone)return notice("Нэр, утасны дугаараа оруулна уу.");
-
-for(let item of items){
-let p=products.find(x=>String(x.id)===String(item.product_id));
-if(!p||Number(p.stock)<item.qty){
-return notice("Уучлаарай, "+item.name+" барааны үлдэгдэл хүрэлцэхгүй байна.");
-}
-}
-
-let total=items.reduce((s,x)=>s+x.qty*x.price,0);
-
-let payload={
-customer_name:name,
-phone:phone,
-delivery_method:$("delivery").value,
-note:$("buyerNote").value.trim(),
-items:items,
-total:total,
-status:"Шинэ"
-};
-
-let btn=$("orderBtn");
-btn.disabled=true;
-btn.textContent="Илгээж байна...";
-
-try{
-let {error}=await db.from("orders").insert(payload);
-
-if(error)throw error;
-
-let msg=[
-"Сайн байна уу. Захиалга:",
-...items.map(x=>`${x.name} x ${x.qty} — ${money(x.price*x.qty)}`),
-"Нийт: "+money(total),
-"Нэр: "+name,
-"Утас: "+phone,
-"Хүлээн авах: "+payload.delivery_method,
-"Тайлбар: "+payload.note
-].join("\n");
-
-cart={};
-updateCart();
-modal("cartModal",false);
-
-if(!MESSENGER_PAGE_URL.includes("PASTE_")){
-try{await navigator.clipboard.writeText(msg)}catch(e){}
-window.open(MESSENGER_PAGE_URL,"_blank","noopener");
-notice("Захиалга амжилттай бүртгэгдлээ. Захиалгын мэдээллийг clipboard-д хуулсан бол Messenger-д paste хийнэ үү.");
-}else{
-notice("Захиалга амжилттай бүртгэгдлээ. Facebook Messenger холбоосыг тохируулна уу.");
-}
-
-$("buyerName").value="";
-$("buyerPhone").value="";
-$("buyerNote").value="";
-
-}catch(error){
-console.error(error);
-notice("Захиалга бүртгэхэд алдаа гарлаа: "+error.message);
-}finally{
-btn.disabled=false;
-btn.textContent="Захиалга илгээх";
-}
-};
-
-// Админ самбар
-$("adminBtn").onclick=async()=>{
-$("adminPanel").classList.toggle("hidden");
-if(!$("adminPanel").classList.contains("hidden")){
-$("adminPanel").scrollIntoView({behavior:"smooth"});
-await checkSession();
-}
-};
-
-async function checkSession(){
-if(!db)return;
-
-let {data,error}=await db.auth.getSession();
-if(error){notice(error.message);return;}
-
-let logged=!!data.session;
-$("loginBox").classList.toggle("hidden",logged);
-$("adminContent").classList.toggle("hidden",!logged);
-$("logoutBtn").classList.toggle("hidden",!logged);
-
-if(logged)await loadAdmin();
-}
-
-$("loginBtn").onclick=async()=>{
-if(!db)return notice("Supabase холболтоо шалгана уу.");
-
-let {error}=await db.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
-});
-
-if(error)notice("Нэвтрэхэд алдаа гарлаа: "+error.message);
-else await checkSession();
-};
-
-$("logoutBtn").onclick=async()=>{
-if(!db)return;
-let {error}=await db.auth.signOut();
-if(error)notice(error.message);
-else await checkSession();
-};
-
-$("refreshBtn").onclick=loadAdmin;
-
-// Шинэ бараа
-$("newProductBtn").onclick=()=>{
-editingId=null;
-$("productFormTitle").textContent="Бараа нэмэх";
-["fName","fPrice","fCategory","fImage","fDesc"].forEach(x=>$(x).value="");
-$("fStock").value=0;
-modal("productModal");
-};
-
-// Админ мэдээлэл татах
-async function loadAdmin(){
-if(!db)return;
-
-let [{data:ps,error:pe},{data:os,error:oe}]=await Promise.all([
-db.from("products").select("*").order("created_at",{ascending:false}),
-// orders хүснэгтэд created_at багана байхгүй тул түүгээр эрэмбэлэхгүй.
-db.from("orders").select("*").limit(50)
-]);
-
-if(pe){notice("Бараа татах алдаа: "+pe.message);return;}
-if(oe){notice("Захиалга татах алдаа: "+oe.message);return;}
-
-adminProductsCache=ps||[];
-
-$("adminProducts").innerHTML=adminProductsCache.map(p=>`
-<div class="cartline">
-<span>${esc(p.name)} · ${money(p.price)} · үлдэгдэл ${Number(p.stock||0)}</span>
-<span>
-<button class="secondary" onclick="editProduct('${esc(p.id)}')">Засах</button>
-<button class="danger" onclick="deleteProduct('${esc(p.id)}')">Устгах</button>
-</span>
-</div>
-`).join("")||"Бараа алга";
-
-$("orderCount").textContent=(os||[]).length;
-
-$("ordersList").innerHTML=(os||[]).map(o=>`
-<div class="cartline">
-<span>
-<b>${esc(o.customer_name||o.name||"Нэргүй")}</b> · ${esc(o.phone||"")}<br>
-${esc(o.delivery_method||o.dl||"")} · ${money(o.total??o.sub)} · ${esc(o.status||"Шинэ")}
-<br><span class="muted">${esc(o.note||o.addr||"")}</span>
-</span>
-</div>
-`).join("")||"Захиалга алга";
-
-products=adminProductsCache.filter(p=>p.is_active);
-drawCats();
-drawProducts();
-}
-
-// Бараа засах
-window.editProduct=id=>{
-let p=adminProductsCache.find(x=>String(x.id)===String(id));
-if(!p)return;
-
-editingId=id;
-$("productFormTitle").textContent="Бараа засах";
-$("fName").value=p.name||"";
-$("fPrice").value=p.price||0;
-$("fCategory").value=p.category||"";
-$("fImage").value=p.image_url||"";
-$("fDesc").value=p.description||p.descr||"";
-$("fStock").value=p.stock||0;
-
-modal("productModal");
-};
-
-// Бараа идэвхгүй болгох
-window.deleteProduct=async id=>{
-if(!confirm("Энэ барааг устгах уу?"))return;
-
-let {error}=await db.from("products")
-.update({is_active:false})
-.eq("id",id);
-
-if(error)notice("Алдаа: "+error.message);
-else{
-notice("Барааг устгалаа.");
-await loadAdmin();
-}
-};
-
-// Бараа хадгалах
-$("saveProductBtn").onclick=async()=>{
-if(!db)return notice("Supabase холболтоо шалгана уу.");
-
-let price=Number($("fPrice").value);
-let stock=Number($("fStock").value);
-
-let v={
-name:$("fName").value.trim(),
-price:price,
-category:$("fCategory").value.trim(),
-image_url:$("fImage").value.trim()||null,
-description:$("fDesc").value.trim(),
-descr:$("fDesc").value.trim(),
-stock:stock,
-is_active:true
-};
-
-if(!v.name||$("fPrice").value===""||!Number.isFinite(price)||price<0||$("fStock").value===""||!Number.isFinite(stock)||stock<0){
-return notice("Барааны нэр, үнэ, үлдэгдлийг зөв оруулна уу.");
-}
-
-let btn=$("saveProductBtn");
-btn.disabled=true;
-btn.textContent="Хадгалж байна...";
-
-try{
-let res=editingId
-?await db.from("products").update(v).eq("id",editingId)
-:await db.from("products").insert(v);
-
-if(res.error)throw res.error;
-
-modal("productModal",false);
-notice("Бараа амжилттай хадгалагдлаа.");
-await loadAdmin();
-
-}catch(error){
-notice("Хадгалахад алдаа гарлаа: "+error.message);
-}finally{
-btn.disabled=false;
-btn.textContent="Хадгалах";
-}
-};
-
-// Нэвтэрсэн эсэхийг шалгах
-if(db){
-db.auth.onAuthStateChange(()=>{
-setTimeout(()=>checkSession(),0);
-});
-}
-
-loadProducts();
-</script>
-</body>
-</html>
+/* ===== SUPABASE ТОХИРГОО ===== */
+const SUPABASE_URL='https://idgbgvknuyywueiuzqiw.supabase.co';
+const SUPABASE_KEY='sb_publishable_cMWfSFzkFOPXYqSkHhKGvQ_-v7P_oi3';
+/* ============================ */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US')+'₮';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ST={new:'Шинэ захиалга',confirmed:'Баталгаажсан',preparing:'Бэлтгэж байна',shipped:'Хүргэлтэд гарсан',delivered:'Хүргэгдсэн',cancelled:'Цуцлагдсан'};
+let S={cats:[],prods:[],orders:[],hist:[],v:{n:'home'},cart:ls.get('cart',[]),fav:ls.get('fav',[]),rec:ls.get('rec',[]),q:'',cat:'',sel:{},gi:0,admin:false,db:null,state:'load',tab:'stat',oq:'',of:'',last:null};
+let F={};S.rev=[];S.reqs=[];S.dl='pickup';S.reqText='';S.f={};
+const CFG={fee_soum:3000,fee_other:8000,fee_aimag:12000,messenger:''};
+const feeOf=k=>k==='pickup'?0:(+CFG['fee_'+k]||0);
+const DL={pickup:'Өөрөө авах',soum:'Сум дотор хүргэлт',other:'Бусад сум руу',aimag:'Аймгийн төв рүү'};
+const setTheme=t=>{document.documentElement.setAttribute('data-theme',t);const b=document.getElementById('tg');if(b)b.textContent=t==='dark'?'☀️':'🌙';ls.set('theme',t)};
+setTheme(ls.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+const stat=n=>n<1?['b-out','Дууссан']:n<=5?['b-low','Цөөхөн үлдсэн']:['b-ok','Бэлэн'];
+const badge=n=>{const s=stat(n);return `<span class='bdg ${s[0]}'>${s[1]}</span>`};
+const bestSellers=()=>{const m={};S.orders.filter(o=>o.status!=='cancelled').forEach(o=>(o.items||[]).forEach(i=>{m[i.name]=(m[i.name]||0)+i.q}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+const revBlock=p=>{const l=S.rev.filter(x=>x.pid===p.id).sort((a,b)=>b.created-a.created);return `<h2>Сэтгэгдэл, үнэлгээ</h2>${l.map(x=>`<div class='row'><div class='g'><b>${esc(x.name)}</b> <span class='st'>${'★'.repeat(x.stars)}${'☆'.repeat(5-x.stars)}</span><div>${esc(x.text)}</div></div></div>`).join('')||`<p class='muted'>Сэтгэгдэл алга байна.</p>`}<label>Нэр</label><input id='r_n'><label>Үнэлгээ</label><select id='r_s'><option value='5'>★★★★★</option><option value='4'>★★★★</option><option value='3'>★★★</option><option value='2'>★★</option><option value='1'>★</option></select><label>Сэтгэгдэл</label><textarea id='r_t' rows='2'></textarea><button class='btn' style='margin-top:10px' data-a='rev' data-id='${p.id}'>Сэтгэгдэл илгээх</button>`};
+function vReq(){return `<button class='btn alt' data-a='back'>← Буцах</button><h2>Бараа захиалах / хүсэлт</h2><p class='muted'>Манайд байхгүй эсвэл дууссан бараагаа урьдчилж захиалах хүсэлтээ илгээнэ үү.</p><label>Нэр *</label><input id='q_n'><label>Утас *</label><input id='q_p' inputmode='tel'><label>Ямар бараа хэрэгтэй вэ? *</label><textarea id='q_t' rows='3'>${esc(S.reqText)}</textarea><button class='btn' style='margin-top:12px;width:100%' data-a='reqsend'>Хүсэлт илгээх</button>`}
+function aReq(){return [...S.reqs].sort((a,b)=>b.created-a.created).map(r=>`<div class='card' style='margin-top:10px'><div class='bd'><b>${esc(r.name)}</b> · ${esc(r.phone)}<div>${esc(r.text)}</div><div class='muted'>${new Date(r.created).toLocaleString('mn-MN')}</div><button class='btn red' data-a='rdel' data-id='${r.id}'>Устгах</button></div></div>`).join('')||`<p class='muted'>Хүсэлт алга.</p>`}
+function aSet(){const f=(i,l,v)=>`<label>${l}</label><input id='${i}' type='number' min='0' value='${esc(v)}'>`;return `<p class='muted'>Хүргэлтийн хураамж (₮) болон Messenger хаяг.</p>${f('s_a','Сум доторх хүргэлт (₮)',CFG.fee_soum)}${f('s_b','Бусад сум руу (₮)',CFG.fee_other)}${f('s_c','Аймгийн төв рүү (₮)',CFG.fee_aimag)}<label>Facebook хуудасны хаяг (m.me/ХАЯГ)</label><input id='s_m' value='${esc(CFG.messenger)}'><button class='btn' style='margin-top:12px' data-a='sset'>Хадгалах</button>`}
+const mdlMsg=o=>{const t=`Шинэ захиалга ${o.id}\n`+o.items.map(i=>`• ${i.name}${i.v?' ('+i.v+')':''} × ${i.q} = ${fmt(i.price*i.q)}`).join('\n')+`\nБарааны дүн: ${fmt(o.sub)}\nХүргэлт (${DL[o.dl]}): ${fmt(o.fee)}\nНИЙТ: ${fmt(o.total)}\nНэр: ${o.name}\nУтас: ${o.phone}\nХаяг: ${o.addr||'—'}${o.note?'\nТэмдэглэл: '+o.note:''}`;window._mt=t;modal(`<h2 style='margin-top:0'>Messenger руу илгээх</h2><p class='muted'>Захиалга хадгалагдлаа. Текстийг хуулж Messenger дээр илгээнэ үү.</p><textarea id='mt' rows='9' readonly>${esc(t)}</textarea><div style='display:flex;gap:8px;margin-top:10px'><button class='btn' data-a='mcopy'>Хуулах</button><a class='btn' style='text-decoration:none' href='https://m.me/${encodeURIComponent(CFG.messenger)}' target='_blank' rel='noopener'>Messenger нээх</a><button class='btn alt' data-a='close'>Хаах</button></div>`)};
+const toast=(m,er)=>{const d=document.createElement('div');d.textContent=m;if(er)d.className='er';$('#toast').append(d);setTimeout(()=>d.remove(),3500)};
+const newId=()=>crypto.randomUUID();
+const okImg=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||u.startsWith('data:image/'));
+const ph=n=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151515"/><stop offset="1" stop-color="#4a3a14"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="240" font-size="140" text-anchor="middle" fill="#c9a24b" font-family="serif">'+esc(([...(n||'?')][0]))+'</text></svg>');
+const img=(p,i=0)=>{const u=(p.images||[])[i]||p.image_url;return okImg(u)?u:ph(p.name)};
+const eff=p=>p.sale&&p.sale<p.price?p.sale:p.price;
+const tree=(pid='',d=0)=>S.cats.filter(c=>(c.parent||'')===pid).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).flatMap(c=>[{...c,d},...tree(c.id,d+1)]);
+const desc=id=>[id,...S.cats.filter(c=>c.parent===id).flatMap(c=>desc(c.id))];
+const parseV=t=>String(t||'').split('|').map(x=>x.split(':')).filter(a=>a[1]).map(a=>({n:a[0].trim(),o:a[1].split(',').map(s=>s.trim()).filter(Boolean)})).filter(v=>v.o.length);
+const P=id=>S.prods.find(p=>p.id===id);
+const rate=p=>{const r=S.rev.filter(x=>x.pid===p.id);return r.length?{v:r.reduce((s,x)=>s+x.stars,0)/r.length,n:r.length}:{v:+p.rating||0,n:0}};
+const stars=p=>{const q=rate(p),r=Math.round(q.v);return q.v?`<div class="st">${'★'.repeat(r)+'☆'.repeat(5-r)} <span class="muted">${q.v.toFixed(1)}${q.n?' ('+q.n+')':''}</span></div>`:''};
+function card(p){const e=eff(p),vc=parseV(p.variants).length;return `<div class="card"><div class="im" data-a="open" data-id="${p.id}"><img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">${e<p.price?`<b class="tag">-${Math.round(100-e/p.price*100)}%</b>`:''}<button class="heart ${S.fav.includes(p.id)?'on':''}" data-a="fav" data-id="${p.id}" aria-label="Дуртай">♥</button></div><div class="bd"><div class="nm">${esc(p.name)}</div>${stars(p)}<div class="pr">${fmt(e)} ${e<p.price?`<s>${fmt(p.price)}</s>`:''}</div><button class="btn sm" data-a="${vc?'open':'add'}" data-id="${p.id}" ${p.stock<1?'disabled':''}>${p.stock<1?'Дууссан':vc?'Сонгох':'Сагсанд хийх'}</button></div></div>`}
+const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="muted">Бараа олдсонгүй.</p>';
+function sec(t,l,k){return l.length?`<h2>${t}${k?`<a data-a="list" data-id="${k}">Бүгдийг үзэх →</a>`:''}</h2>${grid(l.slice(0,8))}`:''}
+const chips=()=>`<div class="chips"><button class="${!S.cat&&S.v.n!=='fav'?'on':''}" data-a="cat" data-id="">Бүгд</button>${S.cats.filter(c=>!c.parent).map(c=>`<button class="${S.cat===c.id?'on':''}" data-a="cat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
+function subchips(){if(!S.cat)return'';const top=S.cats.find(c=>c.id===S.cat);const rootId=top&&top.parent?top.parent:S.cat;const subs=S.cats.filter(c=>c.parent===rootId);return subs.length?`<div class="chips">${subs.map(c=>`<button class="${S.cat===c.id?'on':''}" data-a="cat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`:''}
+function filtered(){let l=S.prods;if(S.cat){const s=desc(S.cat);l=l.filter(p=>s.includes(p.cat))}const q=S.q.trim().toLowerCase();if(q)l=l.filter(p=>(p.name+' '+(p.desc||'')).toLowerCase().includes(q));if(S.v.id==='sale')l=l.filter(p=>eff(p)<p.price);if(S.v.id==='new')l=[...l].sort((a,b)=>(b.created||0)-(a.created||0));if(S.v.id==='best')l=l.filter(p=>p.best);return l}
+function vHome(){const L=S.prods,by=f=>L.filter(f);return `<div class="hero"><h1>Дэлхийн жишигт худалдааны төв</h1><p>Хувцас, гутал, үнэртэн, электрон бараа — нэг дороос.</p><button class="btn" data-a="list" data-id="all">Дэлгүүр үзэх</button></div>${chips()}${S.prods.length?'':empty()}${sec('⚡ Өнөөдрийн хямдрал',by(p=>p.deal&&eff(p)<p.price),'sale')}${sec('Онцлох бараа',by(p=>p.featured),'all')}${sec('Шинэ ирсэн',[...L].sort((a,b)=>(b.created||0)-(a.created||0)),'new')}<div class="promo"><div data-a="list" data-id="sale"><b>Хямдрал</b><span class="muted">Онцгой үнэтэй бараа</span></div><div data-a="list" data-id="new"><b>Шинэ загвар</b><span class="muted">Сүүлд ирсэн бараа</span></div><div style="grid-column:1/-1" data-a="go" data-id="req"><b>Хүссэн бараагаа захиалах</b><span class="muted">Байхгүй бараагаа бидэнд хэлээрэй</span></div></div>${sec('Эрэлттэй бараа',by(p=>p.best),'best')}${sec('Хямдралтай бараа',by(p=>eff(p)<p.price),'sale')}${sec('Танд санал болгох',[...L].sort((a,b)=>(b.rating||0)-(a.rating||0)))}${sec('Сүүлд үзсэн',S.rec.map(P).filter(Boolean))}`}
+const empty=()=>S.state==='nodb'?'<p class="muted">Өгөгдлийн сантай холбогдсонгүй. Түр хүлээгээд дахин оролдоно уу.</p>':S.state==='load'?'<p class="muted">Ачаалж байна...</p>':'<p class="muted">Одоогоор бараа алга байна. Админ нэвтэрч бараа нэмнэ үү.</p>';
+function vList(){const t={sale:'Хямдралтай бараа',new:'Шинэ ирсэн',best:'Эрэлттэй бараа'}[S.v.id]||(S.q?`«${esc(S.q)}» хайлт`:'Бүх бараа');return `${chips()}${subchips()}<h2>${t}</h2>${grid(filtered())}`}
+function vProd(){const p=P(S.v.id);if(!p)return '<p>Бараа олдсонгүй.</p><button class="btn" data-a="go" data-id="home">Нүүр</button>';const e=eff(p),vs=parseV(p.variants),rel=S.prods.filter(x=>x.id!==p.id&&x.cat===p.cat).slice(0,4),im=p.images&&p.images.length?p.images:[p.image_url||''];return `<button class="btn alt" data-a="back">← Буцах</button><div class="pg" style="margin-top:10px"><div><div class="main-im"><img src="${esc(img(p,S.gi))}" alt=""></div><div class="th">${im.map((u,i)=>`<img class="${i===S.gi?'on':''}" src="${esc(img(p,i))}" data-a="gi" data-id="${i}" alt="">`).join('')}</div></div><div><h2 style="margin-top:0">${esc(p.name)}</h2>${stars(p)}<div class="pr" style="font-size:22px">${fmt(e)} ${e<p.price?`<s>${fmt(p.price)}</s>`:''}</div><p>${badge(p.stock)} ${p.stock>0?`<span class='muted'>Үлдэгдэл: ${p.stock} ширхэг</span>`:''}</p><p>${esc(p.desc).replace(/\n/g,'<br>')}</p>${vs.map(v=>`<label>${esc(v.n)}</label><div class="opt">${v.o.map(o=>`<button class="${S.sel[v.n]===o?'on':''}" data-a="sel" data-id="${esc(v.n)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}<div style="display:flex;gap:8px;margin-top:12px">${p.stock<1?`<button class='btn' style='flex:1' data-a='req' data-id='${p.id}'>Урьдчилж захиалах</button>`:`<button class='btn' style='flex:1' data-a='addsel' data-id='${p.id}'>Сагсанд хийх</button>`}<button class="btn alt" data-a="fav" data-id="${p.id}">${S.fav.includes(p.id)?'♥ Дуртай':'♡ Хадгалах'}</button></div></div></div>${revBlock(p)}${rel.length?`<h2>Төстэй бараа</h2>${grid(rel)}`:''}`}
+const cartLines=()=>S.cart.map(c=>({c,p:P(c.id)})).filter(x=>x.p);
+const total=()=>cartLines().reduce((s,{c,p})=>s+eff(p)*c.q,0);
+function vCart(){const L=cartLines();if(!L.length)return `<h2>Сагс</h2><p class="muted">Таны сагс хоосон байна.</p><button class="btn" data-a="go" data-id="home">Дэлгүүр үзэх</button>`;return `<h2>Сагс</h2>${L.map(({c,p})=>`<div class="row"><img src="${esc(img(p))}" alt=""><div class="g"><div class="nm">${esc(p.name)}</div><div class="muted">${esc(c.v)}</div><div class="pr">${fmt(eff(p))}</div></div><div class="q"><button data-a="qm" data-id="${S.cart.indexOf(c)}">−</button>${c.q}<button data-a="qp" data-id="${S.cart.indexOf(c)}">+</button></div><button class="btn red" data-a="rm" data-id="${S.cart.indexOf(c)}" aria-label="Хасах">✕</button></div>`).join('')}<h2>Хүргэлтийн төрөл</h2><div class='opt'>${Object.keys(DL).map(k=>`<button class='${S.dl===k?'on':''}' data-a='dl' data-id='${k}'>${DL[k]} · ${feeOf(k)?fmt(feeOf(k)):'Үнэгүй'}</button>`).join('')}</div><p style='text-align:right'>Барааны дүн: ${fmt(total())}<br>Хүргэлт: ${fmt(feeOf(S.dl))}<br><b style='font-size:18px'>Нийт: <span class='pr'>${fmt(total()+feeOf(S.dl))}</span></b></p><h2>Хүргэлтийн мэдээлэл</h2><label>Нэр *</label><input id='c_n' autocomplete='name' value='${esc(S.f.n||'')}'><label>Утасны дугаар *</label><input id='c_p' inputmode='tel' autocomplete='tel' placeholder='99112233' value='${esc(S.f.p||'')}'><label>Хүргэлтийн хаяг${S.dl==='pickup'?'':' *'}</label><textarea id='c_a' rows='2'>${esc(S.f.a||'')}</textarea><label>Тэмдэглэл</label><textarea id='c_o' rows='2'>${esc(S.f.o||'')}</textarea><p class="muted">Төлбөрийг хүлээн авахдаа төлнө. Онлайн төлбөр одоогоор идэвхгүй.</p><button class="btn" style="width:100%" id="sub" data-a="order">Захиалга илгээх</button><button class="btn alt" style="width:100%;margin-top:8px" data-a="msgr">Messenger-ээр илгээх</button>`}
+function vDone(){const o=S.last;return o?`<div style="text-align:center;padding:30px 0"><div class="ok">✓</div><h2>Захиалга амжилттай!</h2><p>Захиалгын дугаар: <b>${esc(o.id)}</b></p><p>Нийт дүн: <b>${fmt(o.total)}</b></p><p class="muted">Бид тантай ${esc(o.phone)} дугаараар холбогдож баталгаажуулна.</p><button class="btn" data-a="go" data-id="home">Үргэлжлүүлэн үзэх</button></div>`:''}
+function vAdmin(){if(S.state==='nodb')return empty();if(!S.admin)return '<h2>Админ нэвтрэх</h2><label>Имэйл</label><input id="a_e" type="email" autocomplete="username"><label>Нууц үг</label><input id="a_p" type="password" autocomplete="current-password"><button class="btn" style="margin-top:12px;width:100%" data-a="login">Нэвтрэх</button>';const T=[['stat','Статистик'],['prod','Бараа'],['cat','Ангилал'],['ord','Захиалга'],['req','Хүсэлт'],['set','Тохиргоо']];return `<h2>Админ самбар <button class="btn alt" data-a="logout" style="float:right">Гарах</button></h2><div class="tabs">${T.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>`+({stat:aStat,prod:aProd,cat:aCat,ord:aOrd,req:aReq,set:aSet}[S.tab])()}
+function aStat(){const o=S.orders,live=o.filter(x=>x.status!=='cancelled'),rev=live.reduce((s,x)=>s+x.total,0),stock=S.prods.reduce((s,p)=>s+(+p.stock||0),0),low=S.prods.filter(p=>p.stock<=5);return `<div class="stat"><div><b>${o.length}</b>Нийт захиалга</div><div><b>${fmt(rev)}</b>Борлуулалт (цуцлагдаагүй)</div><div><b>${S.prods.length}</b>Нийт бараа</div><div><b>${stock}</b>Нийт үлдэгдэл</div></div><h2>Төлөв тус бүрээр</h2>${Object.keys(ST).map(k=>`<div class="row"><span class="g">${ST[k]}</span><b>${o.filter(x=>x.status===k).length}</b></div>`).join('')}<h2>Их зарагдсан бараа</h2>${bestSellers().map(x=>`<div class='row'><span class='g'>${esc(x[0])}</span><b>${x[1]} ш</b></div>`).join('')||`<p class='muted'>Захиалга алга.</p>`}<h2>Үлдэгдэл бага (≤5)</h2>${low.length?low.map(p=>`<div class="row"><span class="g">${esc(p.name)}</span><b>${p.stock}</b></div>`).join(''):'<p class="muted">Байхгүй.</p>'}`}
+function aProd(){return `<button class="btn" data-a="pform" data-id="">+ Бараа нэмэх</button><div class="tw"><table><tr><th></th><th>Нэр</th><th>Үнэ</th><th>Хямдрал</th><th>Үлд.</th><th></th></tr>${S.prods.map(p=>`<tr><td><img src="${esc(img(p))}" width="40" height="40" style="border-radius:6px;object-fit:cover" alt=""></td><td>${esc(p.name)}</td><td>${fmt(p.price)}</td><td>${p.sale?fmt(p.sale):'—'}</td><td>${p.stock} ${badge(p.stock)}</td><td style="white-space:nowrap"><button class="btn alt" data-a="pform" data-id="${p.id}">Засах</button> <button class="btn red" data-a="pdel" data-id="${p.id}">Устгах</button></td></tr>`).join('')}</table></div>`}
+function aCat(){return `<button class="btn" data-a="cform" data-id="">+ Ангилал нэмэх</button><div style="margin-top:10px">${tree().map(c=>`<div class="row" style="padding-left:${c.d*18}px"><span class="g">${c.d?'↳ ':''}${esc(c.name)} <span class="muted">(${S.prods.filter(p=>p.cat===c.id).length})</span></span><button class="btn alt" data-a="cform" data-id="${c.id}">Засах</button><button class="btn red" data-a="cdel" data-id="${c.id}">Устгах</button></div>`).join('')||'<p class="muted">Ангилал алга.</p>'}</div>`}
+function aOrd(){const q=S.oq.toLowerCase(),l=S.orders.filter(o=>(!S.of||o.status===S.of)&&(!q||(o.id+o.name+o.phone).toLowerCase().includes(q))).sort((a,b)=>b.created-a.created);return `<div style="display:flex;gap:8px"><input id="oq" placeholder="Нэр, утас, дугаар" value="${esc(S.oq)}"><select id="of"><option value="">Бүх төлөв</option>${Object.keys(ST).map(k=>`<option value="${k}" ${S.of===k?'selected':''}>${ST[k]}</option>`).join('')}</select></div>`+(l.length?l.map(o=>`<div class="card" style="margin-top:10px"><div class="bd"><b>${esc(o.id)}</b> · ${new Date(o.created).toLocaleString('mn-MN')}<div>${esc(o.name)} · ${esc(o.phone)}</div><div class="muted">${esc(DL[o.dl]||'')} · ${fmt(o.fee||0)}</div><div class="muted">${esc(o.addr)}${o.note?' · '+esc(o.note):''}</div>${(o.items||[]).map(i=>`<div>${esc(i.name)} ${esc(i.v)} × ${i.q}</div>`).join('')}<div class="pr">${fmt(o.total)}</div><select data-a="ost" data-id="${o.id}">${Object.keys(ST).map(k=>`<option value="${k}" ${o.status===k?'selected':''}>${ST[k]}</option>`).join('')}</select></div></div>`).join(''):'<p class="muted">Захиалга олдсонгүй.</p>')}
+function vFav(){return `<h2>Дуртай бараа</h2>${grid(S.fav.map(P).filter(Boolean))}`}
+function render(){const v=S.v.n;$('#app').innerHTML=({home:vHome,list:vList,prod:vProd,cart:vCart,fav:vFav,admin:vAdmin,done:vDone,req:vReq}[v]||vHome)();$('#hc').hidden=!S.cart.length;$('#hc').textContent=S.cart.reduce((s,c)=>s+c.q,0);$('#hf').hidden=!S.fav.length;$('#hf').textContent=S.fav.length;$('#adm').hidden=false}
+const save=()=>{ls.set('cart',S.cart);ls.set('fav',S.fav);ls.set('rec',S.rec)};
+const modal=h=>{$('#modal').innerHTML=h?`<div class="mb">${h}</div>`:''};
+const conf=(m,fn)=>{window._cf=fn;modal(`<p>${esc(m)}</p><div style="display:flex;gap:8px"><button class="btn red" data-a="yes">Тийм</button><button class="btn alt" data-a="close">Болих</button></div>`)};
+function addCart(p,v){if(p.stock<1)return toast('Үлдэгдэл дууссан','er');const c=S.cart.find(x=>x.id===p.id&&x.v===v);if(c){if(c.q>=p.stock)return toast('Үлдэгдлээс хэтэрсэн','er');c.q++}else S.cart.push({id:p.id,v,q:1});save();render();toast('Сагсанд нэмэгдлээ')}
+function go(n,id){S.hist.push({v:S.v,cat:S.cat});S.v={n,id};if(n==='list'||n==='home'){S.cat=n==='home'?'':S.cat;if(id!=='all'||n==='home')S.q=n==='home'?'':S.q;if(n==='home')$('#q').value=''}render();scrollTo(0,0)}
+const pf=id=>{const p=id?P(id):null;F={id:id||'',imgs:p?[...(p.images||[])]:[],created:p?p.created:0};const g=(k,d='')=>esc(p&&p[k]!=null?p[k]:d);modal(`<h2 style="margin-top:0">${p?'Бараа засах':'Шинэ бараа'}</h2><label>Нэр *</label><input id="f_n" value="${g('name')}"><label>Тайлбар</label><textarea id="f_d" rows="3">${g('desc')}</textarea><label>Үнэ (₮) *</label><input id="f_p" type="number" min="1" value="${g('price')}"><label>Хямдралтай үнэ (₮)</label><input id="f_s" type="number" min="0" value="${g('sale','')}"><label>Ангилал</label><select id="f_c"><option value="">— Ангилалгүй —</option>${tree().map(c=>`<option value="${c.id}" ${p&&p.cat===c.id?'selected':''}>${'— '.repeat(c.d)}${esc(c.name)}</option>`).join('')}</select><label>Үлдэгдэл</label><input id="f_st" type="number" min="0" value="${g('stock',0)}"><label>Үнэлгээ (0–5)</label><input id="f_r" type="number" min="0" max="5" step="0.1" value="${g('rating',0)}"><label>Хувилбар (жишээ: Хэмжээ: S,M,L | Өнгө: Хар,Цагаан)</label><input id="f_v" value="${g('variants')}"><label><input type="checkbox" id="f_f" style="width:auto" ${p&&p.featured?'checked':''}> Онцлох</label><label><input type="checkbox" id="f_b" style="width:auto" ${p&&p.best?'checked':''}> Эрэлттэй</label><label><input type="checkbox" id="f_dl" style="width:auto" ${p&&p.deal?'checked':''}> Өнөөдрийн хямдрал (хямдралтай үнэтэй байх ёстой)</label><label>Зураг (олныг сонгож болно)</label><input id="f_i" type="file" accept="image/*" multiple><div class="thumbs" id="th"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" data-a="psave">Хадгалах</button><button class="btn alt" data-a="close">Болих</button></div>`);thumbs();$('#f_i').onchange=async e=>{for(const f of e.target.files){try{const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=crypto.randomUUID()+'.'+ext;const r=await sb.storage.from('products').upload(path,f,{contentType:f.type});if(r.error)throw r.error;F.imgs.push(sb.storage.from('products').getPublicUrl(path).data.publicUrl);thumbs()}catch(x){toast('Зураг оруулж чадсангүй: '+(x.message||''),'er')}}e.target.value=''}};
+const thumbs=()=>{$('#th').innerHTML=F.imgs.map((u,i)=>`<span><img src="${esc(okImg(u)?u:ph('?'))}" alt=""><b data-a="rimg" data-id="${i}">×</b></span>`).join('')};
+const cf=id=>{const c=id?S.cats.find(x=>x
