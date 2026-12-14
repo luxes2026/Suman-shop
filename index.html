@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="mn">
 <head>
@@ -112,7 +111,7 @@ footer{padding:35px 0;color:var(--muted);text-align:center}
 <button id="newProductBtn">＋ Бараа нэмэх</button>
 <button class="secondary" id="refreshBtn">Шинэчлэх</button>
 </div>
-<div class="row"><b>Нийт захиалга</b><b id="orderCount">0</b></div>
+<div class="row"><b>Сүүлийн захиалгууд (50 хүртэл)</b><b id="orderCount">0</b></div>
 <div id="ordersList" class="small muted"></div>
 <h3>Барааны жагсаалт</h3>
 <div id="adminProducts"></div>
@@ -169,7 +168,7 @@ footer{padding:35px 0;color:var(--muted);text-align:center}
 const SUPABASE_URL="https://idgbgvknuyywueiuzqiw.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_cMWfSFzkFOPXYqSkHhKGvQ_-v7P_oi3";
 
-// Facebook Page-ийн Messenger холбоосоо энд оруулна.
+// Facebook Page-ийн Messenger холбоосоо энд оруулна. Жишээ: https://m.me/YourPageName
 const MESSENGER_PAGE_URL="PASTE_YOUR_FACEBOOK_PAGE_MESSENGER_URL_HERE";
 
 const configured=!!SUPABASE_URL&&!!SUPABASE_ANON_KEY;
@@ -397,8 +396,9 @@ updateCart();
 modal("cartModal",false);
 
 if(!MESSENGER_PAGE_URL.includes("PASTE_")){
-let url=MESSENGER_PAGE_URL+"?text="+encodeURIComponent(msg);
-window.open(url,"_blank");
+try{await navigator.clipboard.writeText(msg)}catch(e){}
+window.open(MESSENGER_PAGE_URL,"_blank","noopener");
+notice("Захиалга амжилттай бүртгэгдлээ. Захиалгын мэдээллийг clipboard-д хуулсан бол Messenger-д paste хийнэ үү.");
 }else{
 notice("Захиалга амжилттай бүртгэгдлээ. Facebook Messenger холбоосыг тохируулна уу.");
 }
@@ -475,7 +475,8 @@ if(!db)return;
 
 let [{data:ps,error:pe},{data:os,error:oe}]=await Promise.all([
 db.from("products").select("*").order("created_at",{ascending:false}),
-db.from("orders").select("*").order("created_at",{ascending:false}).limit(50)
+// orders хүснэгтэд created_at багана байхгүй тул түүгээр эрэмбэлэхгүй.
+db.from("orders").select("*").limit(50)
 ]);
 
 if(pe){notice("Бараа татах алдаа: "+pe.message);return;}
@@ -498,10 +499,10 @@ $("orderCount").textContent=(os||[]).length;
 $("ordersList").innerHTML=(os||[]).map(o=>`
 <div class="cartline">
 <span>
-<b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>
-${esc(o.delivery_method)} · ${money(o.total)} · ${esc(o.status)}
+<b>${esc(o.customer_name||o.name||"Нэргүй")}</b> · ${esc(o.phone||"")}<br>
+${esc(o.delivery_method||o.dl||"")} · ${money(o.total??o.sub)} · ${esc(o.status||"Шинэ")}
+<br><span class="muted">${esc(o.note||o.addr||"")}</span>
 </span>
-<span class="small">${o.created_at?new Date(o.created_at).toLocaleDateString("mn-MN"):""}</span>
 </div>
 `).join("")||"Захиалга алга";
 
@@ -521,7 +522,7 @@ $("fName").value=p.name||"";
 $("fPrice").value=p.price||0;
 $("fCategory").value=p.category||"";
 $("fImage").value=p.image_url||"";
-$("fDesc").value=p.description||"";
+$("fDesc").value=p.description||p.descr||"";
 $("fStock").value=p.stock||0;
 
 modal("productModal");
@@ -555,11 +556,12 @@ price:price,
 category:$("fCategory").value.trim(),
 image_url:$("fImage").value.trim()||null,
 description:$("fDesc").value.trim(),
+descr:$("fDesc").value.trim(),
 stock:stock,
 is_active:true
 };
 
-if(!v.name||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0){
+if(!v.name||$("fPrice").value===""||!Number.isFinite(price)||price<0||$("fStock").value===""||!Number.isFinite(stock)||stock<0){
 return notice("Барааны нэр, үнэ, үлдэгдлийг зөв оруулна уу.");
 }
 
