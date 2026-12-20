@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="mn"><head><link rel="manifest" href="./manifest.json">
+<meta charset="utf-8">
+<meta name="theme-color" content="#fbfbfd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LUXE">
+<link rel="apple-touch-icon" href="./icon.svg"><title>LUXE — Админ</title>
+<meta name="description" content="LUXE — гар утас болон дагалдах хэрэгслийн онлайн дэлгүүр.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbfbfd;--fg:#1d1d1f;--mut:#6e6e73;--tile:#f5f5f7;--card2:#fff;--line:rgba(0,0,0,.1);--or:#d70015;--y:#0071e3;--link:#0066cc;--ac:#c8a165;--btn:#1d1d1f;--onbtn:#fff;--sh:0 30px 60px -30px rgba(0,0,0,.28);--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI","Helvetica Neue",Roboto,Arial,sans-serif}
+:root[data-theme="dark"]{--bg:#000;--fg:#f5f5f7;--mut:#a1a1a6;--tile:#1d1d1f;--card2:#161617;--line:rgba(255,255,255,.14);--or:#ff453a;--y:#2997ff;--link:#2997ff;--btn:#f5f5f7;--onbtn:#1d1d1f;--sh:0 30px 60px -30px #000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);letter-spacing:-.011em;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+@media(min-width:760px){body{font-size:17px}}
+button,input,select,textarea{font:inherit;letter-spacing:inherit}select,option{background:var(--card2);color:var(--fg)}
+svg{display:block;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:9;display:flex;gap:6px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,calc((100vw - 1200px)/2)) 8px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;color:var(--fg)}
+.logo .lg svg{width:26px;height:26px}.logo b{font:600 17px/1 var(--sans);letter-spacing:.32em;margin-right:-.32em}.logo em{display:none}
+#nav{display:none;gap:4px;margin:0 auto}
+.nv{background:none;border:0;color:var(--fg);opacity:.72;padding:8px 14px;border-radius:999px;cursor:pointer;font:400 14px/1 var(--sans);transition:.2s}
+.nv:hover{opacity:1}.nv.on{opacity:1;font-weight:600}
+@media(min-width:960px){#nav{display:flex}}
+.sb{position:relative;flex:1;min-width:0;max-width:260px;margin-left:auto}@media(min-width:960px){.sb{margin-left:0}}
+.sb svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
+.sb input{width:100%;padding:11px 16px 11px 40px;border-radius:999px;border:0;background:var(--tile);color:var(--fg);font-size:15px;outline:none;transition:.2s}
+.sb input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 28%,transparent)}
+.ib{background:none;border:0;color:var(--fg);width:40px;height:40px;border-radius:50%;position:relative;cursor:pointer;flex:none;display:grid;place-items:center;transition:.2s}.ib svg{width:20px;height:20px}.ib:hover{background:var(--tile)}
+.ib i{position:absolute;top:2px;right:0;background:var(--y);color:#fff;border-radius:9px;font:600 10px/16px var(--sans);min-width:16px;padding:0 4px;text-align:center;font-style:normal}
+@media(max-width:959px){header{flex-wrap:wrap;row-gap:8px}.logo{margin-right:auto}.sb{order:9;flex:1 1 100%;max-width:none;margin:0 0 4px}}
+main{max-width:1200px;margin:0 auto;padding:0 16px 56px;animation:f .35s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+/* buttons & links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--onbtn);border:0;border-radius:999px;padding:13px 24px;font:500 15px/1.2 var(--sans);cursor:pointer;transition:.25s;text-decoration:none}
+.btn svg{width:14px;height:14px}.btn:hover{opacity:.82}
+.btn.or{background:var(--y);color:#fff}
+.btn.sm{width:100%;padding:11px;font-size:14px;background:var(--y);color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed;background:var(--btn);color:var(--onbtn)}.btn.sm:disabled{background:var(--mut);color:#fff}
+.btn.alt{background:var(--tile);color:var(--fg)}.btn.alt:hover{opacity:1;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.red{background:transparent;color:var(--or);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--or) 45%,transparent)}.btn.red:hover{background:var(--or);color:#fff;opacity:1}
+.lk{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--link);cursor:pointer;font:400 17px/1.2 var(--sans);padding:0}.lk svg{width:13px;height:13px}.lk:hover{text-decoration:underline}
+/* chips & tabs */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;border:0;background:var(--tile);color:var(--fg);padding:10px 18px;border-radius:999px;cursor:pointer;font:400 15px/1 var(--sans);transition:.2s}
+.chips button:hover{opacity:.75}.chips button.on{background:var(--btn);color:var(--onbtn)}
+/* type */
+h2{font:600 clamp(28px,4.6vw,48px)/1.08 var(--sans);letter-spacing:-.03em;margin:88px 0 28px}
+h2 em{color:var(--mut);font-style:normal}
+h2:has(>a){display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 a{font:400 17px var(--sans);letter-spacing:0;color:var(--link);cursor:pointer;white-space:nowrap}h2 a:hover{text-decoration:underline}
+.sl{font:600 14px/1.3 var(--sans);color:var(--mut);margin-bottom:10px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+/* hero */
+.hero2{text-align:center;padding:56px 0 0}@media(min-width:760px){.hero2{padding-top:88px}}
+.hero2 .sl{font-size:19px;margin-bottom:12px}
+.hero2 h1{font:600 clamp(40px,8.4vw,92px)/1.03 var(--sans);letter-spacing:-.04em;margin:0 auto 20px;max-width:880px}
+.lead{font-size:clamp(18px,2.2vw,24px);line-height:1.35;color:var(--mut);max-width:620px;margin:0 auto 32px;letter-spacing:-.015em}
+.hbtn{display:flex;justify-content:center;gap:26px;align-items:center;flex-wrap:wrap}
+.hv{position:relative;margin-top:64px;border-radius:32px;overflow:hidden;color:#f5f5f7;background:radial-gradient(60% 70% at 50% 30%,#2c2c30,#000 72%);min-height:540px;display:flex;align-items:center;justify-content:center}
+@media(min-width:760px){.hv{min-height:600px;border-radius:40px}}
+.hv::after{content:"";position:absolute;left:50%;bottom:-30%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(200,161,101,.28),transparent 65%);pointer-events:none}
+.pp{position:relative;z-index:1;width:clamp(160px,21vw,236px);aspect-ratio:9/19;margin-top:-52px;border-radius:34px;border:1px solid rgba(255,255,255,.35);background:#000;box-shadow:0 0 0 7px #0d0d0e,0 50px 100px -20px rgba(0,0,0,.9),0 0 90px -20px rgba(255,255,255,.18);overflow:hidden;cursor:pointer;animation:pf 8s ease-in-out infinite}
+@keyframes pf{50%{transform:translateY(-10px)}}
+.pp img{width:100%;height:100%;object-fit:cover;display:block}
+.pp::before{content:"";position:absolute;left:50%;top:8px;width:28%;height:12px;border-radius:9px;background:#000;transform:translateX(-50%);z-index:2}
+.pp::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 40%);pointer-events:none}
+.pp .e0{width:100%;height:100%;background:linear-gradient(160deg,#2a2a2e,#050505)}
+.pcap{position:absolute;left:0;right:0;bottom:28px;z-index:2;text-align:center;padding:0 16px}.pcap b{display:block;font:600 22px/1.2 var(--sans);letter-spacing:-.02em}.pcap span{color:#a1a1a6;font-size:17px;margin-right:12px}.pcap .lk{color:#2997ff}
+/* icon grid */
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(min-width:760px){.gg{grid-template-columns:repeat(6,1fr);gap:16px}}
+.gc{aspect-ratio:1/.95;border:0;border-radius:26px;background:var(--tile);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;transition:.3s}
+.gc svg{width:40px;height:40px}.gc span{font:500 15px/1.2 var(--sans);letter-spacing:-.01em}
+.gc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+/* categories */
+.svc{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr);gap:18px}}
+.sc{background:var(--tile);border-radius:30px;overflow:hidden;cursor:pointer;transition:.35s}.sc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.sc .art{height:230px;background:linear-gradient(135deg,#e8e8ed,#d2d2d7)}.sc .art img{width:100%;height:100%;object-fit:cover;transition:.6s}.sc:hover .art img{transform:scale(1.04)}
+.sc .t{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:20px 22px 22px}.sc b{font:600 21px var(--sans);letter-spacing:-.02em}.sc small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.go{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center}.go svg{width:15px;height:15px}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}@media(min-width:1040px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--tile);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:.35s;padding:10px}.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.im{position:relative;aspect-ratio:1;cursor:pointer;background:#e8e8ed;border-radius:20px;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}.card:hover .im img{transform:scale(1.05)}
+.tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--or);padding:5px 10px;border-radius:999px;font:600 12px/1 var(--sans)}
+.heart{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.88);color:#1d1d1f;width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.2s}.heart svg{width:16px;height:16px}.heart:hover{transform:scale(1.08)}.heart.on{color:var(--or)}.heart.on svg{fill:currentColor}
+.bd{padding:16px 10px 8px;display:flex;flex-direction:column;gap:4px;flex:1}.nm{font:600 17px/1.25 var(--sans);letter-spacing:-.02em}.pr{font:500 15px var(--sans);color:var(--fg)}.pr s{color:var(--mut);font-weight:400;font-size:13px;margin-left:4px}.st{color:var(--mut);font-size:12px;letter-spacing:1px}.bd .btn{margin-top:12px}
+/* layers (dark feature) */
+.lay{margin-top:96px;border-radius:36px;overflow:hidden;padding:56px 18px 40px;color:#f5f5f7;background:#000}
+@media(min-width:760px){.lay{padding:80px 48px 56px;border-radius:44px}}
+.lay .sl{color:#86868b}.lay h2{margin:0 0 8px;max-width:760px;color:#f5f5f7}.lay h2 em{color:#86868b}
+.lc{display:grid;gap:14px;margin:44px 0 52px}@media(min-width:800px){.lc{grid-template-columns:repeat(3,1fr);gap:18px}}
+.gl{border-radius:30px;padding:30px 28px 28px;background:#1d1d1f;min-height:300px;display:flex;flex-direction:column}
+.gl small{font:600 14px var(--sans);color:#86868b}.gl svg.ic{width:56px;height:56px;margin:28px 0 24px;color:#f5f5f7}.gl h3{font:600 28px/1.1 var(--sans);letter-spacing:-.03em;margin:0 0 10px}.gl p{margin:0 0 24px;color:#a1a1a6;font-size:17px;line-height:1.4;max-width:260px}
+.rb{margin-top:auto;align-self:flex-start;width:42px;height:42px;border-radius:50%;border:0;background:#2c2c2e;color:#f5f5f7;display:grid;place-items:center;cursor:pointer;transition:.25s}.rb svg{width:16px;height:16px}.rb:hover{background:#f5f5f7;color:#000}
+.lf{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.lf h3{font:600 clamp(26px,4vw,40px)/1.08 var(--sans);margin:0;letter-spacing:-.03em;color:#f5f5f7}
+.cta{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:96px;padding:40px 32px;border-radius:32px;background:var(--tile)}
+.cta h3{margin:0 0 6px;font:600 clamp(22px,3vw,32px)/1.15 var(--sans);letter-spacing:-.03em}.cta h3 em{color:var(--mut);font-style:normal}.cta p{margin:0;color:var(--mut)}
+.ft{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}.ft p{margin:8px 0 0}.fl{display:flex;gap:24px;flex-wrap:wrap}.fl a{cursor:pointer;color:var(--mut);text-decoration:none;font-size:13px}.fl a:hover{color:var(--fg)}
+/* product page */
+.pg{display:grid;gap:28px;padding-top:12px}@media(min-width:760px){.pg{grid-template-columns:1.1fr 1fr;gap:56px}}.pg h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 6px}
+.pg .main-im{aspect-ratio:1;border-radius:32px;overflow:hidden;background:var(--tile)}.pg .main-im img{width:100%;height:100%;object-fit:cover}
+.th{display:flex;gap:10px;margin-top:12px;overflow-x:auto}.th img{width:68px;height:68px;object-fit:cover;border-radius:14px;cursor:pointer;flex:none;opacity:.55;transition:.2s}.th img.on{opacity:1;box-shadow:0 0 0 2px var(--y)}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.opt button{border:0;background:var(--tile);color:var(--fg);padding:12px 20px;border-radius:14px;cursor:pointer;font-size:15px;transition:.2s}.opt button.on{box-shadow:0 0 0 2px var(--y);background:var(--card2)}
+.row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.row img{width:72px;height:72px;object-fit:cover;border-radius:16px}.row .g{flex:1;min-width:0}
+.q{display:flex;align-items:center;gap:10px;font-weight:500}.q button{width:32px;height:32px;border-radius:50%;border:0;background:var(--tile);color:var(--fg);cursor:pointer;font-size:16px}.q button:hover{background:var(--line)}
+.row .btn.red{padding:10px;box-shadow:none;background:var(--tile);color:var(--fg)}.row .btn.red:hover{background:var(--or);color:#fff}.row .btn.red svg{width:14px;height:14px}
+.cw{display:grid;gap:28px}@media(min-width:900px){.cw{grid-template-columns:1.2fr 1fr;align-items:start;gap:48px}.sumbox{position:sticky;top:84px}}
+.sumbox{background:var(--tile);border-radius:30px;padding:10px 26px 26px}
+label{display:block;font:500 13px/1.3 var(--sans);margin:18px 0 7px;color:var(--mut)}
+input,select,textarea{width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--tile);color:var(--fg);outline:none;transition:.2s;font-size:16px}
+.sumbox input,.sumbox textarea,.mb input,.mb select,.mb textarea{background:var(--card2)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 40%,transparent)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px}.tabs button{padding:10px 18px;border:0;background:var(--tile);color:var(--fg);border-radius:999px;cursor:pointer;white-space:nowrap;font-size:15px}.tabs .on{background:var(--btn);color:var(--onbtn)}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.stat{grid-template-columns:repeat(4,1fr)}}.stat div{background:var(--tile);border-radius:22px;padding:20px;color:var(--mut);font-size:14px}.stat b{display:block;font:600 24px var(--sans);letter-spacing:-.02em;color:var(--fg);margin-bottom:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}th{font-weight:500;color:var(--mut);font-size:13px}
+#modal:not(:empty){position:fixed;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 12px 20px}
+.mb{background:var(--bg);border-radius:30px;padding:26px;width:100%;max-width:520px;animation:f .25s;box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:92vw}
+#toast div{background:rgba(29,29,31,.94);color:#f5f5f7;padding:13px 22px;border-radius:999px;animation:f .3s;font-size:15px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}#toast .er{background:#d70015;color:#fff}
+.ok{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:var(--y);color:#fff}.ok svg{width:38px;height:38px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs span{position:relative}.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:12px}.thumbs b{position:absolute;right:-5px;top:-5px;background:var(--or);color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;font-size:13px;cursor:pointer;line-height:20px}
+.bdg{font:500 12px/1 var(--sans);padding:5px 10px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent)}.b-ok{color:#248a3d}.b-low{color:#b25000}.b-out{color:var(--or)}
+:root[data-theme="dark"] .b-ok{color:#30d158}:root[data-theme="dark"] .b-low{color:#ff9f0a}
+.rv{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hv.rv{animation-delay:.15s}@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header style="justify-content:space-between"><span class="logo"><span class="lg"></span><b>LUXE</b><span style="font-size:12px;margin-left:8px;opacity:.65">ADMIN</span></span><button class="ib" id="tg" data-a="theme" aria-label="Өдөр / шөнийн горим"></button><nav id="nav" hidden></nav><input id="q" type="search" hidden aria-hidden="true"><i id="hf" hidden></i><i id="hc" hidden></i><i id="adm" hidden></i></header>
+<main id="app"></main><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== ТОХИРГОО: Supabase мэдээллээ энд буулгана ===== */
+const SUPABASE_URL='https://idgbgvknuyywueiuzqiw.supabase.co';
+const SUPABASE_KEY='sb_publishable_cMWfSFzkFOPXYqSkHhKGvQ_-v7P_oi3';
+/* ================================================== */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US')+'₮';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ST={new:'Шинэ захиалга',confirmed:'Баталгаажсан',preparing:'Бэлтгэж байна',shipped:'Хүргэлтэд гарсан',delivered:'Хүргэгдсэн',cancelled:'Цуцлагдсан'};
+let S={cats:[],prods:[],orders:[],hist:[],v:{n:'admin'},cart:ls.get('cart',[]),fav:ls.get('fav',[]),rec:ls.get('rec',[]),q:'',cat:'',sel:{},gi:0,admin:false,db:null,state:'load',tab:'stat',oq:'',of:'',last:null,seen:false};
+let F={};S.rev=[];S.reqs=[];S.dl='pickup';S.reqText='';S.f={};
+const CFG={fee_soum:3000,fee_other:8000,fee_aimag:12000,messenger:''};
+const feeOf=k=>k==='pickup'?0:(+CFG['fee_'+k]||0);
+const DL={pickup:'Өөрөө авах',soum:'Сум дотор хүргэлт',other:'Бусад сум руу',aimag:'Аймгийн төв рүү'};
+/* ===== ICON / LOGO СИСТЕМ ===== */
+const sv=(b,w=1.25,c='')=>`<svg class="${c}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const ring=(n,r,cx=32,cy=32)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="1.3" fill="currentColor" stroke="none"/>`}).join('');
+const I={
+sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',1.5),
+moon:sv('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',1.5),
+heart:sv('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',1.5),
+arrow:sv('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',1.5),
+chev:sv('<path d="M9 5l7 7-7 7"/>',1.6),
+play:sv('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',1),
+x:sv('<path d="M6 6l12 12M18 6L6 18"/>',1.6),
+check:sv('<path d="M4.5 12.5l5 5 10-11"/>',1.4),
+phone:sv('<rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.8h3"/><circle cx="12" cy="5.4" r=".55" fill="currentColor"/>'),
+head:sv('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.4" height="6.5" rx="1.8"/><rect x="16.6" y="14" width="4.4" height="6.5" rx="1.8"/>'),
+chg:sv('<path d="M9 2.5v3.5M15 2.5v3.5"/><rect x="6" y="6" width="12" height="6.5" rx="2.4"/><path d="M12 12.5V21.5"/><path d="M10.2 9.2h3.6"/>'),
+case:sv('<path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/>'),
+watch:sv('<rect x="6.8" y="6.5" width="10.4" height="11" rx="3.2"/><path d="M9 6.5L9.8 2.5h4.4L15 6.5M9 17.5l.8 4h4.4l.8-4"/><path d="M12 10v2.6l1.6 1"/>'),
+cab:sv('<rect x="9" y="2.5" width="6" height="5" rx="1.4"/><path d="M12 7.5v3c0 2.4-4 2.6-4 5s4 2.6 4 5"/><rect x="10" y="20.5" width="4" height="1.5" rx=".6"/>'),
+sense:`<svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${ring(28,26)}<circle cx="32" cy="32" r="16" opacity=".55"/><circle cx="32" cy="32" r="5" fill="#c8a165" stroke="none"/></svg>`,
+learn:`<svg class="ic" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${Array.from({length:20},(_,k)=>{const i=k%4,j=Math.floor(k/4),y=(i===1&&j===2)||(i===2&&j===3)||(i===3&&j===1);return `<circle cx="${14+i*12}" cy="${10+j*11}" r="${y?3:1.7}" fill="${y?'#c8a165':'currentColor'}"/>`}).join('')}</svg>`,
+adapt:`<svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M32 8v48M11.2 20l41.6 24M11.2 44l41.6-24"/><circle cx="32" cy="8" r="2.2" fill="currentColor"/><circle cx="32" cy="56" r="2.2" fill="currentColor"/><circle cx="11.2" cy="20" r="2.2" fill="currentColor"/><circle cx="52.8" cy="44" r="2.2" fill="currentColor"/><circle cx="11.2" cy="44" r="2.2" fill="currentColor"/><circle cx="52.8" cy="20" r="2.2" fill="currentColor"/><circle cx="32" cy="32" r="4.5" fill="#c8a165" stroke="none"/></svg>`
+};
+/* Цэгэн матрикс "L" лого */
+const lgo=()=>{let s='';for(let i=0;i<5;i++)for(let j=0;j<5;j++){let r=0,c='currentColor',o=1;if(i===0){r=4.6+j*.95}else if(j===4){r=7.4-i*.8}else{r=1.2;o=.3}if(i===4&&j===4)c='#c8a165';s+=`<circle cx="${i*20+10}" cy="${j*20+10}" r="${r.toFixed(2)}" fill="${c}" opacity="${o}"/>`}[[2,1],[3,2],[4,0],[3,0]].forEach(([i,j])=>{s+=`<circle cx="${i*20+10}" cy="${j*20+10}" r="2.3" fill="currentColor" opacity=".55"/>`});return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`};
+document.querySelectorAll('.lg').forEach(e=>e.innerHTML=lgo());
+const setTheme=t=>{document.documentElement.setAttribute('data-theme',t);const b=document.getElementById('tg');if(b)b.innerHTML=t==='dark'?I.sun:I.moon;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#000000':'#fbfbfd';ls.set('theme',t)};
+setTheme(ls.get('theme','light'));
+const stat=n=>n<1?['b-out','Дууссан']:n<=5?['b-low','Цөөхөн үлдсэн']:['b-ok','Бэлэн'];
+const badge=n=>{const s=stat(n);return `<span class='bdg ${s[0]}'>${s[1]}</span>`};
+const bestSellers=()=>{const m={};S.orders.filter(o=>o.status!=='cancelled').forEach(o=>(o.items||[]).forEach(i=>{m[i.name]=(m[i.name]||0)+i.q}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+const revBlock=p=>{const l=S.rev.filter(x=>x.pid===p.id).sort((a,b)=>b.created-a.created);return `<h2>Сэтгэгдэл, <em>үнэлгээ</em></h2>${l.map(x=>`<div class='row'><div class='g'><b>${esc(x.name)}</b> <span class='st'>${'★'.repeat(x.stars)}${'☆'.repeat(5-x.stars)}</span><div>${esc(x.text)}</div></div></div>`).join('')||`<p class='muted'>Сэтгэгдэл алга байна.</p>`}<label>Нэр</label><input id='r_n'><label>Үнэлгээ</label><select id='r_s'><option value='5'>★★★★★</option><option value='4'>★★★★</option><option value='3'>★★★</option><option value='2'>★★</option><option value='1'>★</option></select><label>Сэтгэгдэл</label><textarea id='r_t' rows='2'></textarea><button class='btn' style='margin-top:12px' data-a='rev' data-id='${p.id}'>Сэтгэгдэл илгээх</button>`};
+function vReq(){return `<button class='btn alt' data-a='back'>← Буцах</button><h2>Бараа <em>захиалах</em> / хүсэлт</h2><p class='muted'>Манайд байхгүй эсвэл дууссан бараагаа урьдчилж захиалах хүсэлтээ илгээнэ үү.</p><div style='max-width:560px'><label>Нэр *</label><input id='q_n'><label>Утас *</label><input id='q_p' inputmode='tel'><label>Ямар бараа хэрэгтэй вэ? *</label><textarea id='q_t' rows='3'>${esc(S.reqText)}</textarea><button class='btn or' style='margin-top:14px;width:100%' data-a='reqsend'>Хүсэлт илгээх</button></div>`}
+function aReq(){return [...S.reqs].sort((a,b)=>b.created-a.created).map(r=>`<div class='card' style='margin-top:10px'><div class='bd'><b>${esc(r.name)}</b> · ${esc(r.phone)}<div>${esc(r.text)}</div><div class='muted'>${new Date(r.created).toLocaleString('mn-MN')}</div><button class='btn red' data-a='rdel' data-id='${r.id}'>Устгах</button></div></div>`).join('')||`<p class='muted'>Хүсэлт алга.</p>`}
+function aSet(){const f=(i,l,v)=>`<label>${l}</label><input id='${i}' type='number' min='0' value='${esc(v)}'>`;return `<div style='max-width:520px'><p class='muted'>Хүргэлтийн хураамж (₮) болон Messenger хаяг.</p>${f('s_a','Сум доторх хүргэлт (₮)',CFG.fee_soum)}${f('s_b','Бусад сум руу (₮)',CFG.fee_other)}${f('s_c','Аймгийн төв рүү (₮)',CFG.fee_aimag)}<label>Facebook хуудасны хаяг (m.me/ХАЯГ)</label><input id='s_m' value='${esc(CFG.messenger)}'><button class='btn or' style='margin-top:14px' data-a='sset'>Хадгалах</button></div>`}
+const mdlMsg=o=>{const t=`Шинэ захиалга ${o.id}\n`+o.items.map(i=>`• ${i.name}${i.v?' ('+i.v+')':''} × ${i.q} = ${fmt(i.price*i.q)}`).join('\n')+`\nБарааны дүн: ${fmt(o.sub)}\nХүргэлт (${DL[o.dl]}): ${fmt(o.fee)}\nНИЙТ: ${fmt(o.total)}\nНэр: ${o.name}\nУтас: ${o.phone}\nХаяг: ${o.addr||'—'}${o.note?'\nТэмдэглэл: '+o.note:''}`;window._mt=t;modal(`<h2 style='margin-top:0'>Messenger руу илгээх</h2><p class='muted'>Захиалга хадгалагдлаа. Текстийг хуулж Messenger дээр илгээнэ үү.</p><textarea id='mt' rows='9' readonly>${esc(t)}</textarea><div style='display:flex;gap:8px;margin-top:12px;flex-wrap:wrap'><button class='btn or' data-a='mcopy'>Хуулах</button><a class='btn' href='https://m.me/${encodeURIComponent(CFG.messenger)}' target='_blank' rel='noopener'>Messenger нээх</a><button class='btn alt' data-a='close'>Хаах</button></div>`)};
+const toast=(m,er)=>{const d=document.createElement('div');d.textContent=m;if(er)d.className='er';$('#toast').append(d);setTimeout(()=>d.remove(),3500)};
+const newId=p=>crypto.randomUUID();
+const okImg=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||u.startsWith('data:image/'));
+const ph=n=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1a18"/><stop offset="1" stop-color="#ff5a14"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="240" font-size="140" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800">'+esc(([...(n||'?')][0]))+'</text></svg>');
+const img=(p,i=0)=>{const u=(p.images||[])[i];return okImg(u)?u:ph(p.name)};
+const eff=p=>p.sale&&p.sale<p.price?p.sale:p.price;
+const tree=(pid='',d=0)=>S.cats.filter(c=>(c.parent||'')===pid).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).flatMap(c=>[{...c,d},...tree(c.id,d+1)]);
+const desc=id=>[id,...S.cats.filter(c=>c.parent===id).flatMap(c=>desc(c.id))];
+const parseV=t=>String(t||'').split('|').map(x=>x.split(':')).filter(a=>a[1]).map(a=>({n:a[0].trim(),o:a[1].split(',').map(s=>s.trim()).filter(Boolean)})).filter(v=>v.o.length);
+const P=id=>S.prods.find(p=>p.id===id);
+const rate=p=>{const r=S.rev.filter(x=>x.pid===p.id);return r.length?{v:r.reduce((s,x)=>s+x.stars,0)/r.length,n:r.length}:{v:+p.rating||0,n:0}};
+const stars=p=>{const q=rate(p),r=Math.round(q.v);return q.v?`<div class="st">${'★'.repeat(r)+'☆'.repeat(5-r)} <span class="muted">${q.v.toFixed(1)}${q.n?' ('+q.n+')':''}</span></div>`:''};
+function card(p){const e=eff(p),vc=parseV(p.variants).length;return `<div class="card"><div class="im" data-a="open" data-id="${p.id}"><img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">${e<p.price?`<b class="tag">-${Math.round(100-e/p.price*100)}%</b>`:''}<button class="heart ${S.fav.includes(p.id)?'on':''}" data-a="fav" data-id="${p.id}" aria-label="Дуртай">${I.heart}</button></div><div class="bd"><div class="nm">${esc(p.name)}</div>${stars(p)}<div class="pr">${fmt(e)} ${e<p.price?`<s>${fmt(p.price)}</s>`:''}</div><button class="btn sm" data-a="${vc?'open':'add'}" data-id="${p.id}" ${p.stock<1?'disabled':''}>${p.stock<1?'Дууссан':vc?'Сонгох':'Сагсанд хийх'}</button></div></div>`}
+const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="muted">Бараа олдсонгүй.</p>';
+function sec(t,l,k){return l.length?`<h2><span>${t}</span>${k?`<a data-a="list" data-id="${k}">Бүгдийг үзэх ›</a>`:''}</h2>${grid(l.slice(0,8))}`:''}
+const chips=()=>`<div class="chips"><button class="${!S.cat&&S.v.n!=='fav'?'on':''}" data-a="cat" data-id="">Бүгд</button>${S.cats.filter(c=>!c.parent).map(c=>`<button class="${S.cat===c.id?'on':''}" data-a="cat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
+function subchips(){if(!S.cat)return'';const top=S.cats.find(c=>c.id===S.cat);const rootId=top&&top.parent?top.parent:S.cat;const subs=S.cats.filter(c=>c.parent===rootId);return subs.length?`<div class="chips">${subs.map(c=>`<button class="${S.cat===c.id?'on':''}" data-a="cat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`:''}
+function filtered(){let l=S.prods;if(S.cat){const s=desc(S.cat);l=l.filter(p=>s.includes(p.cat))}const q=S.q.trim().toLowerCase();if(q)l=l.filter(p=>(p.name+' '+(p.desc||'')).toLowerCase().includes(q));if(S.v.id==='sale')l=l.filter(p=>eff(p)<p.price);if(S.v.id==='new')l=[...l].sort((a,b)=>(b.created||0)-(a.created||0));if(S.v.id==='best')l=l.filter(p=>p.best);return l}
+const GG=[['phone','Гар утас','утас'],['head','Чихэвч','чихэвч'],['chg','Цэнэглэгч','цэнэглэгч'],['case','Хамгаалалт','хамгаалалт'],['watch','Цаг','цаг'],['cab','Кабель','кабель']];
+function vHome(){const L=S.prods,by=f=>L.filter(f),top=S.cats.filter(c=>!c.parent),R=S.seen?'':'rv';
+const hp=L.find(p=>p.featured&&p.stock>0)||L.find(p=>p.stock>0)||L[0];
+const hero=`<section class="hero2"><div class="${R}"><div class="sl">LUXE Mobile</div><h1>Гар утас ба дагалдах хэрэгсэл.</h1><p class="lead">Шилдэг утас, чихэвч, цэнэглэгч, хамгаалалт — нэг дороос. Төлбөрийг хүлээн авахдаа төлнө.</p><div class="hbtn"><button class="btn or" data-a="list" data-id="all">Дэлгүүр үзэх</button><button class="lk" data-a="list" data-id="new">Шинэ ирсэн ${I.chev}</button></div></div><div class="hv ${R}"><div class="pp" ${hp?`data-a="open" data-id="${hp.id}"`:''}>${hp?`<img src="${esc(img(hp))}" alt="">`:'<div class="e0"></div>'}</div>${hp?`<div class="pcap"><b>${esc(hp.name)}</b><span>${fmt(eff(hp))}</span><button class="lk" data-a="open" data-id="${hp.id}">Дэлгэрэнгүй ${I.chev}</button></div>`:''}</div></section>`;
+const grid6=`<h2>Хэрэгтэй бүхэн. <em>Нэг дороос.</em></h2><div class="gg">${GG.map(g=>`<button class="gc" data-a="sq" data-id="${g[2]}">${I[g[0]]}<span>${g[1]}</span></button>`).join('')}</div>`;
+const cats=top.length?`<h2><span>Ангиллаар <em>сонгох</em></span><a data-a="list" data-id="all">Бүх бараа ›</a></h2><div class="svc">${top.slice(0,3).map(c=>{const ids=desc(c.id),ps=L.filter(p=>ids.includes(p.cat));return `<div class="sc" data-a="cat" data-id="${c.id}"><div class="art">${ps[0]?`<img src="${esc(img(ps[0]))}" alt="" loading="lazy">`:''}</div><div class="t"><div><b>${esc(c.name)}</b><small>${ps.length} бараа</small></div><span class="go">${I.chev}</span></div></div>`}).join('')}</div>`:'';
+const lay=`<section class="lay"><div class="sl">Захиалга</div><h2>Сонгохоос хүлээн авах хүртэл. <em>Энгийн.</em></h2><div class="lc"><div class="gl"><small>01</small>${I.sense}<h3>Сонго</h3><p>Утас, чихэвч, цэнэглэгчээ өнгө, санах ойгоор нь шүүж сонгоно.</p><button class="rb" data-a="list" data-id="all" aria-label="Сонгох">${I.arrow}</button></div><div class="gl"><small>02</small>${I.learn}<h3>Захиал</h3><p>Нэр, утас, хаягаа бөглөөд захиалгаа нэг товчоор илгээнэ.</p><button class="rb" data-a="go" data-id="cart" aria-label="Сагс">${I.arrow}</button></div><div class="gl"><small>03</small>${I.adapt}<h3>Хүлээн ав</h3><p>Бараагаа хүлээн авахдаа төлбөрөө төлнө.</p><button class="rb" data-a="go" data-id="req" aria-label="Хүсэлт">${I.arrow}</button></div></div><div class="lf"><h3>Дараагийн утас энд байна.</h3><button class="btn or" data-a="list" data-id="new">Шинэ ирсэнийг үзэх</button></div></section>`;
+const cta=`<section class="cta"><div><h3>Хүссэн утсаа олсонгүй юу? <em>Бидэнд хэлээрэй.</em></h3><p>Байхгүй эсвэл дууссан барааг урьдчилж захиалах боломжтой.</p></div><button class="btn or" data-a="go" data-id="req">Хүсэлт илгээх</button></section>`;
+return hero+chips()+(S.prods.length?'':empty())+grid6+cats+sec('Өнөөдрийн <em>хямдрал</em>',by(p=>p.deal&&eff(p)<p.price),'sale')+sec('Онцлох <em>бараа</em>',by(p=>p.featured),'all')+sec('Шинэ <em>ирсэн</em>',[...L].sort((a,b)=>(b.created||0)-(a.created||0)),'new')+lay+sec('Эрэлттэй <em>бараа</em>',by(p=>p.best),'best')+sec('Хямдралтай <em>бараа</em>',by(p=>eff(p)<p.price),'sale')+sec('Танд <em>санал болгох</em>',[...L].sort((a,b)=>(b.rating||0)-(a.rating||0)))+sec('Сүүлд <em>үзсэн</em>',S.rec.map(P).filter(Boolean))+cta}
+const empty=()=>S.state==='nodb'?'<p class="muted">Өгөгдлийн сантай холбогдсонгүй. Түр хүлээгээд дахин оролдоно уу.</p>':S.state==='load'?'<p class="muted">Ачаалж байна...</p>':'<p class="muted">Одоогоор бараа алга байна. Админ нэвтэрч бараа нэмнэ үү.</p>';
+function vList(){const t={sale:'Хямдралтай бараа',new:'Шинэ ирсэн',best:'Эрэлттэй бараа'}[S.v.id]||(S.q?`«${esc(S.q)}» хайлт`:'Бүх бараа');return `${chips()}${subchips()}<h2 style="margin-top:12px">${t}</h2>${grid(filtered())}`}
+function vProd(){const p=P(S.v.id);if(!p)return '<p>Бараа олдсонгүй.</p><button class="btn" data-a="go" data-id="home">Нүүр</button>';const e=eff(p),vs=parseV(p.variants),rel=S.prods.filter(x=>x.id!==p.id&&x.cat===p.cat).slice(0,4),im=p.images&&p.images.length?p.images:[''];
+return `<button class="btn alt" data-a="back">← Буцах</button><div class="pg" style="margin-top:14px"><div><div class="main-im"><img src="${esc(img(p,S.gi))}" alt=""></div><div class="th">${im.map((u,i)=>`<img class="${i===S.gi?'on':''}" src="${esc(img(p,i))}" data-a="gi" data-id="${i}" alt="">`).join('')}</div></div><div><h2 style="margin-top:0">${esc(p.name)}</h2>${stars(p)}<div class="pr" style="font-size:28px">${fmt(e)} ${e<p.price?`<s>${fmt(p.price)}</s>`:''}</div><p>${badge(p.stock)} ${p.stock>0?`<span class='muted'>Үлдэгдэл: ${p.stock} ширхэг</span>`:''}</p><p>${esc(p.desc).replace(/\n/g,'<br>')}</p>${vs.map(v=>`<label>${esc(v.n)}</label><div class="opt">${v.o.map(o=>`<button class="${S.sel[v.n]===o?'on':''}" data-a="sel" data-id="${esc(v.n)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}<div style="display:flex;gap:8px;margin-top:16px">${p.stock<1?`<button class='btn or' style='flex:1' data-a='req' data-id='${p.id}'>Урьдчилж захиалах</button>`:`<button class='btn or' style='flex:1' data-a='addsel' data-id='${p.id}'>Сагсанд хийх</button>`}<button class="btn alt" data-a="fav" data-id="${p.id}">${I.heart} ${S.fav.includes(p.id)?'Дуртай':'Хадгалах'}</button></div></div></div>${revBlock(p)}${rel.length?`<h2>Төстэй <em>бараа</em></h2>${grid(rel)}`:''}`}
+const cartLines=()=>S.cart.map(c=>({c,p:P(c.id)})).filter(x=>x.p);
+const total=()=>cartLines().reduce((s,{c,p})=>s+eff(p)*c.q,0);
+function vCart(){const L=cartLines();if(!L.length)return `<h2>Сагс</h2><p class="muted">Таны сагс хоосон байна.</p><button class="btn or" data-a="go" data-id="home">Дэлгүүр үзэх</button>`;
+return `<h2 style="margin-top:14px">Сагс</h2><div class="cw"><div>${L.map(({c,p},i)=>`<div class="row"><img src="${esc(img(p))}" alt=""><div class="g"><div class="nm">${esc(p.name)}</div><div class="muted">${esc(c.v)}</div><div class="pr">${fmt(eff(p))}</div></div><div class="q"><button data-a="qm" data-id="${S.cart.indexOf(c)}">−</button>${c.q}<button data-a="qp" data-id="${S.cart.indexOf(c)}">+</button></div><button class="btn red" style="padding:8px 12px" data-a="rm" data-id="${S.cart.indexOf(c)}" aria-label="Хасах">${I.x}</button></div>`).join('')}<h2>Хүргэлтийн <em>төрөл</em></h2><div class='opt'>${Object.keys(DL).map(k=>`<button class='${S.dl===k?'on':''}' data-a='dl' data-id='${k}'>${DL[k]} · ${feeOf(k)?fmt(feeOf(k)):'Үнэгүй'}</button>`).join('')}</div></div>
+<div class="sumbox"><p style='text-align:right'>Барааны дүн: ${fmt(total())}<br>Хүргэлт: ${fmt(feeOf(S.dl))}<br><b style='font-size:20px'>Нийт: <span class='pr'>${fmt(total()+feeOf(S.dl))}</span></b></p>
+<label>Нэр *</label><input id='c_n' autocomplete='name' value='${esc(S.f.n||'')}'><label>Утасны дугаар *</label><input id='c_p' inputmode='tel' autocomplete='tel' placeholder='99112233' value='${esc(S.f.p||'')}'><label>Хүргэлтийн хаяг${S.dl==='pickup'?'':' *'}</label><textarea id='c_a' rows='2'>${esc(S.f.a||'')}</textarea><label>Тэмдэглэл</label><textarea id='c_o' rows='2'>${esc(S.f.o||'')}</textarea><p class="muted sm">Төлбөрийг хүлээн авахдаа төлнө. Онлайн төлбөр одоогоор идэвхгүй.</p><button class="btn or" style="width:100%" id="sub" data-a="order">Захиалга илгээх</button><button class="btn alt" style="width:100%;margin-top:8px" data-a="msgr">Messenger-ээр илгээх</button></div></div>`}
+function vDone(){const o=S.last;return o?`<div style="text-align:center;padding:40px 0"><div class="ok">${I.check}</div><h2>Захиалга амжилттай!</h2><p>Захиалгын дугаар: <b>${esc(o.id)}</b></p><p>Нийт дүн: <b>${fmt(o.total)}</b></p><p class="muted">Бид тантай ${esc(o.phone)} дугаараар холбогдож баталгаажуулна.</p><button class="btn or" data-a="go" data-id="home">Үргэлжлүүлэн үзэх</button></div>`:''}
+function vAdmin(){if(S.state==='nodb')return empty();if(!S.admin)return '<div style="max-width:420px;margin:20px auto"><h2>Админ <em>нэвтрэх</em></h2><label>Имэйл</label><input id="a_e" type="email" autocomplete="username"><label>Нууц үг</label><input id="a_p" type="password" autocomplete="current-password"><button class="btn or" style="margin-top:14px;width:100%" data-a="login">Нэвтрэх</button></div>';
+const T=[['stat','Статистик'],['prod','Бараа'],['cat','Ангилал'],['ord','Захиалга'],['req','Хүсэлт'],['set','Тохиргоо']];
+return `<h2 style="margin-top:14px">Админ самбар <button class="btn alt" data-a="logout" style="float:right">Гарах</button></h2><div class="tabs">${T.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>`+({stat:aStat,prod:aProd,cat:aCat,ord:aOrd,req:aReq,set:aSet}[S.tab])()}
+function aStat(){const o=S.orders,live=o.filter(x=>x.status!=='cancelled'),rev=live.reduce((s,x)=>s+x.total,0),stock=S.prods.reduce((s,p)=>s+(+p.stock||0),0),low=S.prods.filter(p=>p.stock<=5);
+return `<div class="stat"><div><b>${o.length}</b>Нийт захиалга</div><div><b>${fmt(rev)}</b>Борлуулалт (цуцлагдаагүй)</div><div><b>${S.prods.length}</b>Нийт бараа</div><div><b>${stock}</b>Нийт үлдэгдэл</div></div><h2>Төлөв тус бүрээр</h2>${Object.keys(ST).map(k=>`<div class="row"><span class="g">${ST[k]}</span><b>${o.filter(x=>x.status===k).length}</b></div>`).join('')}<h2>Их зарагдсан бараа</h2>${bestSellers().map(x=>`<div class='row'><span class='g'>${esc(x[0])}</span><b>${x[1]} ш</b></div>`).join('')||`<p class='muted'>Захиалга алга.</p>`}<h2>Үлдэгдэл бага (≤5)</h2>${low.length?low.map(p=>`<div class="row"><span class="g">${esc(p.name)}</span><b>${p.stock}</b></div>`).join(''):'<p class="muted">Байхгүй.</p>'}`}
+function aProd(){return `<button class="btn or" data-a="pform" data-id="">+ Бараа нэмэх</button><div class="tw"><table><tr><th></th><th>Нэр</th><th>Үнэ</th><th>Хямдрал</th><th>Үлд.</th><th></th></tr>${S.prods.map(p=>`<tr><td><img src="${esc(img(p))}" width="40" height="40" style="border-radius:10px;object-fit:cover" alt=""></td><td>${esc(p.name)}</td><td>${fmt(p.price)}</td><td>${p.sale?fmt(p.sale):'—'}</td><td>${p.stock} ${badge(p.stock)}</td><td style="white-space:nowrap"><button class="btn alt" style="padding:7px 12px" data-a="pform" data-id="${p.id}">Засах</button> <button class="btn red" style="padding:7px 12px" data-a="pdel" data-id="${p.id}">Устгах</button></td></tr>`).join('')}</table></div>`}
+function aCat(){return `<button class="btn or" data-a="cform" data-id="">+ Ангилал нэмэх</button><div style="margin-top:10px">${tree().map(c=>`<div class="row" style="padding-left:${c.d*18}px"><span class="g">${c.d?'↳ ':''}${esc(c.name)} <span class="muted">(${S.prods.filter(p=>p.cat===c.id).length})</span></span><button class="btn alt" style="padding:7px 12px" data-a="cform" data-id="${c.id}">Засах</button><button class="btn red" style="padding:7px 12px" data-a="cdel" data-id="${c.id}">Устгах</button></div>`).join('')||'<p class="muted">Ангилал алга.</p>'}</div>`}
+function aOrd(){const q=S.oq.toLowerCase(),l=S.orders.filter(o=>(!S.of||o.status===S.of)&&(!q||(o.id+o.name+o.phone).toLowerCase().includes(q))).sort((a,b)=>b.created-a.created);
+return `<div style="display:flex;gap:8px"><input id="oq" placeholder="Нэр, утас, дугаар" value="${esc(S.oq)}"><select id="of"><option value="">Бүх төлөв</option>${Object.keys(ST).map(k=>`<option value="${k}" ${S.of===k?'selected':''}>${ST[k]}</option>`).join('')}</select></div>`+(l.length?l.map(o=>`<div class="card" style="margin-top:10px"><div class="bd"><b>${esc(o.id)}</b> · ${new Date(o.created).toLocaleString('mn-MN')}<div>${esc(o.name)} · ${esc(o.phone)}</div><div class="muted">${esc(DL[o.dl]||'')} · ${fmt(o.fee||0)}</div><div class="muted">${esc(o.addr)}${o.note?' · '+esc(o.note):''}</div>${(o.items||[]).map(i=>`<div>${esc(i.name)} ${esc(i.v)} × ${i.q}</div>`).join('')}<div class="pr">${fmt(o.total)}</div><select data-a="ost" data-id="${o.id}">${Object.keys(ST).map(k=>`<option value="${k}" ${o.status===k?'selected':''}>${ST[k]}</option>`).join('')}</select></div></div>`).join(''):'<p class="muted">Захиалга олдсонгүй.</p>');}
+function vFav(){return `<h2 style="margin-top:14px">Дуртай <em>бараа</em></h2>${grid(S.fav.map(P).filter(Boolean))}`}
+const foot=()=>`<footer class="ft"><div><span class="logo" data-a="go" data-id="home"><span class="lg">${lgo()}</span><b>LUXE</b></span><p class="muted sm">Гар утас болон дагалдах хэрэгслийн дэлгүүр.</p></div><div class="fl"><a data-a="go" data-id="home">Нүүр</a><a data-a="list" data-id="all">Дэлгүүр</a><a data-a="list" data-id="sale">Хямдрал</a><a data-a="go" data-id="req">Захиалга</a>${CFG.messenger?`<a href="https://m.me/${encodeURIComponent(CFG.messenger)}" target="_blank" rel="noopener">Messenger</a>`:''}</div><div class="muted sm">© ${new Date().getFullYear()} LUXE</div></footer>`;
+const navKey=()=>{const v=S.v;return v.n==='home'?'home':v.n==='list'?(['sale','new'].includes(v.id)?v.id:'all'):v.n==='req'?'req':''};
+function render(){const v=S.v.n;$('#app').innerHTML=({home:vHome,list:vList,prod:vProd,cart:vCart,fav:vFav,admin:vAdmin,done:vDone,req:vReq}[v]||vHome)()+(v==='admin'?'':foot());if(v==='home')S.seen=true;$('#hc').hidden=!S.cart.length;$('#hc').textContent=S.cart.reduce((s,c)=>s+c.q,0);$('#hf').hidden=!S.fav.length;$('#hf').textContent=S.fav.length;$('#adm').hidden=false;const k=navKey();document.querySelectorAll('#nav [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+const save=()=>{ls.set('cart',S.cart);ls.set('fav',S.fav);ls.set('rec',S.rec)};
+const modal=h=>{$('#modal').innerHTML=h?`<div class="mb">${h}</div>`:''};
+const conf=(m,fn)=>{window._cf=fn;modal(`<p>${esc(m)}</p><div style="display:flex;gap:8px"><button class="btn red" data-a="yes">Тийм</button><button class="btn alt" data-a="close">Болих</button></div>`)};
+function addCart(p,v){if(p.stock<1)return toast('Үлдэгдэл дууссан','er');const c=S.cart.find(x=>x.id===p.id&&x.v===v);if(c){if(c.q>=p.stock)return toast('Үлдэгдлээс хэтэрсэн','er');c.q++}else S.cart.push({id:p.id,v,q:1});save();render();toast('Сагсанд нэмэгдлээ')}
+function go(n,id){S.hist.push({v:S.v,cat:S.cat});S.v={n,id};if(n==='list'||n==='home'){S.cat=n==='home'?'':S.cat;if(id!=='all'||n==='home')S.q=n==='home'?'':S.q;if(n==='home')$('#q').value=''}render();scrollTo(0,0)}
+const pf=id=>{const p=id?P(id):null;F={id:id||'',imgs:p?[...(p.images||[])]:[],created:p?p.created:0};const g=(k,d='')=>esc(p&&p[k]!=null?p[k]:d);
+modal(`<h2 style="margin-top:0">${p?'Бараа засах':'Шинэ бараа'}</h2><label>Нэр *</label><input id="f_n" value="${g('name')}"><label>Тайлбар</label><textarea id="f_d" rows="3">${g('desc')}</textarea><label>Үнэ (₮) *</label><input id="f_p" type="number" min="1" value="${g('price')}"><label>Хямдралтай үнэ (₮)</label><input id="f_s" type="number" min="0" value="${g('sale','')}"><label>Ангилал</label><select id="f_c"><option value="">— Ангилалгүй —</option>${tree().map(c=>`<option value="${c.id}" ${p&&p.cat===c.id?'selected':''}>${'— '.repeat(c.d)}${esc(c.name)}</option>`).join('')}</select><label>Үлдэгдэл</label><input id="f_st" type="number" min="0" value="${g('stock',0)}"><label>Үнэлгээ (0–5)</label><input id="f_r" type="number" min="0" max="5" step="0.1" value="${g('rating',0)}"><label>Хувилбар (жишээ: Санах ой: 128GB,256GB | Өнгө: Хар,Цагаан)</label><input id="f_v" value="${g('variants')}"><label><input type="checkbox" id="f_f" style="width:auto" ${p&&p.featured?'checked':''}> Онцлох</label><label><input type="checkbox" id="f_b" style="width:auto" ${p&&p.best?'checked':''}> Эрэлттэй</label><label><input type="checkbox" id="f_dl" style="width:auto" ${p&&p.deal?'checked':''}> Өнөөдрийн хямдрал (хямдралтай үнэтэй байх ёстой)</label><label>Зураг (олныг сонгож болно)</label><input id="f_i" type="file" accept="image/*" multiple><div class="thumbs" id="th"></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn or" data-a="psave">Хадгалах</button><button class="btn alt" data-a="close">Болих</button></div>`);thumbs();
+$('#f_i').onchange=async e=>{for(const f of e.target.files){try{const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=crypto.randomUUID()+'.'+ext;const r=await sb.storage.from('products').upload(path,f,{contentType:f.type});if(r.error)throw r.error;F.imgs.push(sb.storage.from('products').getPublicUrl(path).data.publicUrl);thumbs()}catch(x){toast('Зураг оруулж чадсангүй: '+(x.message||''),'er')}}e.target.value=''}};
+const thumbs=()=>{$('#th').innerHTML=F.imgs.map((u,i)=>`<span><img src="${esc(okImg(u)?u:ph('?'))}" alt=""><b data-a="rimg" data-id="${i}">×</b></span>`).join('')};
+const cf=id=>{const c=id?S.cats.find(x=>x.id===id):null;F={id:id||''};modal(`<h2 style="margin-top:0">${c?'Ангилал засах':'Шинэ ангилал'}</h2><label>Нэр *</label><input id="k_n" value="${esc(c?c.name:'')}"><label>Эх ангилал</label><select id="k_p"><option value="">— Үндсэн ангилал —</option>${tree().filter(x=>!c||!desc(c.id).includes(x.id)).map(x=>`<option value="${x.id}" ${c&&c.parent===x.id?'selected':''}>${'— '.repeat(x.d)}${esc(x.name)}</option>`).join('')}</select><div style="display:flex;gap:8px;margin-top:16px"><button class="btn or" data-a="csave">Хадгалах</button><button class="btn alt" data-a="close">Болих</button></div>`)};
+const need=()=>{if(!db){toast('Өгөгдлийн сан холбогдоогүй','er');return false}return true};
+const A={
+go:(id)=>go(id),async login(){const e=$('#a_e').value.trim(),p=$('#a_p').value;if(!e||!p)return toast('Имэйл, нууц үгээ оруулна уу','er');const r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return toast('Нэвтрэх алдаа: '+r.error.message,'er');const a=await sb.rpc('is_admin');if(a.error)return toast('is_admin алдаа: '+a.error.message,'er');if(a.data!==true){await sb.auth.signOut();return toast('Танд админ эрх байхгүй','er')}S.admin=true;try{await loadAll()}catch(e){render();return toast('Унших алдаа: '+(e.message||''),'er')}toast('Тавтай морил')},async logout(){await sb.auth.signOut();S.admin=false;S.orders=[];S.reqs=[];render()},theme:()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'),dl:id=>{S.f={n:$('#c_n').value,p:$('#c_p').value,a:$('#c_a').value,o:$('#c_o').value};S.dl=id;render()},req:id=>{const p=P(id);S.reqText=p?'Урьдчилж захиалах: '+p.name:'';go('req')},msgr:()=>{if(!CFG.messenger)return toast('Дэлгүүр Messenger хаягаа тохируулаагүй байна','er');A.order(true)},mcopy:async()=>{try{await navigator.clipboard.writeText(window._mt);toast('Хуулагдлаа')}catch(e){const t=$('#mt');t.select();document.execCommand('copy');toast('Хуулагдлаа')}},
+async reqsend(){if(!need())return;const n=$('#q_n').value.trim(),p=$('#q_p').value.replace(/\s/g,''),t=$('#q_t').value.trim();if(n.length<2)return toast('Нэрээ оруулна уу','er');if(!/^\+?\d{8,12}$/.test(p))return toast('Утасны дугаар буруу байна','er');if(t.length<3)return toast('Хүссэн бараагаа бичнэ үү','er');try{await db.collection('requests').doc(newId('q')).set({name:n,phone:p,text:t,created:Date.now()});toast('Хүсэлт илгээгдлээ');S.reqText='';go('home')}catch(e){toast('Алдаа: '+(e.message||e.code||''),'er')}},
+async rev(id){if(!need())return;const n=$('#r_n').value.trim(),t=$('#r_t').value.trim();if(n.length<2||t.length<2)return toast('Нэр болон сэтгэгдлээ бичнэ үү','er');try{await db.collection('reviews').doc(newId('r')).set({pid:id,name:n,text:t,stars:+$('#r_s').value,created:Date.now()});toast('Сэтгэгдэл нэмэгдлээ')}catch(e){toast('Алдаа: '+(e.message||e.code||''),'er')}},
+rdel:id=>conf('Устгах уу?',async()=>{try{await db.collection('requests').doc(id).delete()}catch(e){toast('Алдаа','er')}}),
+async sset(){if(!need())return;const g=i=>Math.max(0,Math.round(+$('#'+i).value||0));const d={fee_soum:g('s_a'),fee_other:g('s_b'),fee_aimag:g('s_c'),messenger:$('#s_m').value.trim().replace(/^https?:\/\/(m\.me|www\.facebook\.com|facebook\.com)\//,'').replace(/[@\/\s]/g,'')};try{await db.collection('settings').doc('main').set(d);toast('Хадгаллаа')}catch(e){toast('Алдаа: '+(e.message||e.code||''),'er')}},
+open:id=>{S.sel={};S.gi=0;S.rec=[id,...S.rec.filter(x=>x!==id)].slice(0,8);save();go('prod',id)},
+back:()=>{const h=S.hist.pop();if(h){S.v=h.v;S.cat=h.cat;render();scrollTo(0,0)}else go('home')},
+list:id=>{S.cat='';go('list',id)},cat:id=>{S.cat=id;if(!['list','fav'].includes(S.v.n)||S.v.n==='fav')S.v={n:'list',id:'all'};render();if(S.v.n==='list')scrollTo(0,0)},
+sq:q=>{S.q=q;$('#q').value=q;S.cat='';go('list','all')},fav:id=>{S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();render()},
+add:id=>{const p=P(id);p&&addCart(p,'')},gi:id=>{S.gi=+id;render()},
+sel:(id,t)=>{S.sel[id]=t.dataset.o;render()},
+addsel:id=>{const p=P(id),vs=parseV(p.variants);const m=vs.find(v=>!S.sel[v.n]);if(m)return toast('Сонгоно уу: '+m.n,'er');addCart(p,vs.map(v=>v.n+': '+S.sel[v.n]).join(', '))},
+qp:i=>{const c=S.cart[i],p=P(c.id);if(c.q>=p.stock)return toast('Үлдэгдлээс хэтэрсэн','er');c.q++;save();render()},
+qm:i=>{if(S.cart[i].q>1)S.cart[i].q--;else S.cart.splice(i,1);save();render()},rm:i=>{S.cart.splice(i,1);save();render()},
+async order(msg){if(!need())return;const n=$('#c_n').value.trim(),ph_=$('#c_p').value.replace(/\s/g,''),a=$('#c_a').value.trim(),note=$('#c_o').value.trim();
+if(n.length<2)return toast('Нэрээ оруулна уу','er');if(!/^\+?\d{8,12}$/.test(ph_))return toast('Утасны дугаар буруу байна','er');if(S.dl!=='pickup'&&a.length<5)return toast('Хаягаа дэлгэрэнгүй бичнэ үү','er');
+const L=cartLines();if(!L.length)return toast('Сагс хоосон','er');if(L.some(({c,p})=>c.q>p.stock))return toast('Зарим барааны үлдэгдэл хүрэлцэхгүй','er');
+const o={id:'O'+Date.now().toString(36).toUpperCase(),name:n,phone:ph_,addr:a,note,items:L.map(({c,p})=>({id:p.id,name:p.name,v:c.v,q:c.q,price:eff(p)})),sub:total(),dl:S.dl,fee:feeOf(S.dl),total:total()+feeOf(S.dl),status:'new',created:Date.now(),stockApplied:false};
+$('#sub').disabled=true;try{const r=await sb.rpc('place_order',{p_name:n,p_phone:ph_,p_addr:a,p_note:note,p_dl:S.dl,p_items:L.map(({c,p})=>({id:p.id,q:c.q,v:c.v}))});if(r.error)throw r.error;o.id=r.data;S.last=o;S.cart=[];S.f={};save();go('done');if(msg===true)mdlMsg(o)}catch(e){toast('Захиалга илгээж чадсангүй. Барааны үлдэгдэл болон мэдээллээ шалгана уу.','er');const b=$('#sub');if(b)b.disabled=false}},
+tab:id=>{S.tab=id;render()},pform:id=>pf(id),cform:id=>cf(id),close:()=>modal(''),rimg:i=>{F.imgs.splice(i,1);thumbs()},
+yes:()=>{const f=window._cf;modal('');f&&f()},
+async psave(){if(!need())return;const g=i=>$('#'+i).value.trim(),d={name:g('f_n'),desc:g('f_d'),price:Math.round(+g('f_p')),sale:Math.round(+g('f_s'))||0,cat:g('f_c'),stock:Math.round(+g('f_st')||0),rating:Math.min(5,Math.max(0,+g('f_r')||0)),variants:g('f_v'),featured:$('#f_f').checked,best:$('#f_b').checked,deal:$('#f_dl').checked,images:F.imgs,created:F.created||Date.now()};
+if(!d.name)return toast('Нэр оруулна уу','er');if(!(d.price>0))return toast('Үнэ буруу байна','er');if(d.sale&&d.sale>=d.price)return toast('Хямдралтай үнэ үндсэн үнээс бага байх ёстой','er');if(d.stock<0)return toast('Үлдэгдэл буруу','er');
+try{await db.collection('products').doc(F.id||newId('p')).set(d);modal('');toast('Хадгаллаа')}catch(e){toast('Алдаа: '+(e.message||e.code),'er')}},
+pdel:id=>conf('Энэ барааг устгах уу?',async()=>{try{await db.collection('products').doc(id).delete();toast('Устгагдлаа')}catch(e){toast('Алдаа','er')}}),
+async csave(){if(!need())return;const n=$('#k_n').value.trim();if(!n)return toast('Нэр оруулна уу','er');try{await db.collection('categories').doc(F.id||newId('c')).set({name:n,parent:$('#k_p').value});modal('');toast('Хадгаллаа')}catch(e){toast('Алдаа: '+(e.message||e.code),'er')}},
+cdel:id=>{const c=S.cats.find(x=>x.id===id);conf(`«${c.name}» ангиллыг устгах уу? Доторх бараа болон дэд ангилал эх ангилалд шилжинэ.`,async()=>{try{for(const p of S.prods.filter(p=>p.cat===id))await db.collection('products').doc(p.id).update({cat:c.parent||''});for(const s of S.cats.filter(x=>x.parent===id))await db.collection('categories').doc(s.id).update({parent:c.parent||''});await db.collection('categories').doc(id).delete();toast('Устгагдлаа')}catch(e){toast('Алдаа','er')}})},
+async ost(id,t){const st=t.value;try{await db.collection('orders').doc(id).update({status:st});toast('Төлөв шинэчлэгдлээ')}catch(e){toast('Алдаа: '+(e.message||e.code),'er')}}
+};
+document.addEventListener('click',e=>{if(e.target.id==='modal'){modal('');return}const t=e.target.closest('[data-a]');if(!t||t.tagName==='SELECT')return;const f=A[t.dataset.a];if(f)f(t.dataset.id,t)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML)modal('')});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a==='ost')A.ost(t.dataset.id,t);if(t.id==='of'){S.of=t.value;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='oq'){S.oq=t.value;const p=t.selectionStart;render();const n=$('#oq');n.focus();n.setSelectionRange(p,p)}const m={c_n:'n',c_p:'p',c_a:'a',c_o:'o'}[t.id];if(m)S.f[m]=t.value});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.v.n!=='list'){S.hist.push({v:S.v,cat:S.cat});S.v={n:'list',id:'all'}}render()});
+render();
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const clean=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>v!==undefined));
+const TB={categories:{to:r=>({id:r.id,name:r.name,parent:r.parent_id||''}),from:d=>clean({name:d.name,parent_id:d.parent===undefined?undefined:(d.parent||null)})},
+products:{to:r=>({id:r.id,name:r.name,desc:r.descr,price:r.price,sale:r.sale,cat:r.category_id||'',stock:r.stock,rating:+r.rating,variants:r.variants,featured:r.featured,best:r.best,deal:r.deal,images:r.images||[],created:Date.parse(r.created_at)}),from:d=>clean({name:d.name,descr:d.desc,price:d.price,sale:d.sale,category_id:d.cat===undefined?undefined:(d.cat||null),stock:d.stock,rating:d.rating,variants:d.variants,featured:d.featured,best:d.best,deal:d.deal,images:d.images})},
+orders:{to:r=>({id:r.id,name:r.name,phone:r.phone,addr:r.addr,note:r.note,dl:r.dl,fee:r.fee,sub:r.sub,total:r.total,items:r.items,status:r.status,stockApplied:r.stock_applied,created:Date.parse(r.created_at)}),from:d=>clean({status:d.status})},
+reviews:{to:r=>({id:r.id,pid:r.product_id,name:r.name,text:r.body,stars:r.stars,created:Date.parse(r.created_at)}),from:d=>clean({product_id:d.pid,name:d.name,body:d.text,stars:d.stars})},
+requests:{to:r=>({id:r.id,name:r.name,phone:r.phone,text:r.body,created:Date.parse(r.created_at)}),from:d=>clean({name:d.name,phone:d.phone,body:d.text})},
+settings:{to:r=>r,from:d=>d}};
+async function loadAll(){const g=async n=>{const r=await sb.from(n).select('*');if(r.error)throw r.error;return r.data.map(TB[n].to)};
+S.cats=await g('categories');S.prods=await g('products');S.rev=await g('reviews');
+const st=await sb.from('settings').select('*').eq('id',1).maybeSingle();if(st.data)Object.assign(CFG,st.data);
+if(S.admin){S.orders=await g('orders');S.reqs=await g('requests')}S.state='ready';render()}
+const db={collection:n=>({doc:id=>{const chk=r=>{if(r.error)throw r.error;if(Array.isArray(r.data)&&!r.data.length)throw new Error('Эрх байхгүй эсвэл мөр олдсонгүй')};return{
+async set(d){const t=TB[n];let r;if(n==='settings')r=await sb.from('settings').update(t.from(d)).eq('id',1).select();else if(n==='reviews'||n==='requests')r=await sb.from(n).insert({id,...t.from(d)});else r=await sb.from(n).upsert({id,...t.from(d)}).select();chk(r);await loadAll()},
+async update(d){const r=await sb.from(n).update(TB[n].from(d)).eq('id',id).select();chk(r);await loadAll()},
+async delete(){const r=await sb.from(n).delete().eq('id',id).select();chk(r);await loadAll()}}}})};
+(async()=>{try{if(SUPABASE_KEY.startsWith('PASTE'))throw 0;const {data:{session}}=await sb.auth.getSession();if(session){const r=await sb.rpc('is_admin');S.admin=r.data===true}await loadAll()}catch(e){S.state='nodb';render()}
+/* 60 сек тутам шинэчилнэ — гэхдээ хэрэглэгч бичиж байгаа, modal нээлттэй үед огт хөндөхгүй */
+setInterval(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#app').contains(a))return;if($('#modal').innerHTML)return;loadAll().catch(()=>{})},60000)})();
+</script>
+
+</body></html>
