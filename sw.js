@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "luxe-shell-v3";
+const CACHE_NAME = "luxe-v1";
 const FILES = [
   "./",
   "./index.html",
